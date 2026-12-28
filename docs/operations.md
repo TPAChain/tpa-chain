@@ -1,9 +1,9 @@
 # Network operations and production release gates
 
 ## Current deployment
-Two testnet validators on one VPS, with unique consensus keys, both verified signing a common block. The validators are not independent operators and share host, network, provider and power failure domains. Current consensus power distribution is measured in the network API; the second validator has a small proportion of power and cannot sustain consensus by itself if the primary loses quorum.
+Four active testnet validators run across two VPS at Contabo and HOSTKEY Netherlands (two per host), with unique consensus keys. All four signed block 44065; live cross-host RPC observations have matched a common finalized block. See [four-validator verification](../evidence/four-validator-verification-20261226.json). The project operates all four validators. The historical imbalance has been corrected: all four had 25,750 votes at the 28 December observation. Independent operators and whole-host failure tolerance are not established; either host carries 50% voting power.
 
-Two additional validator deployments are planned; separate hosts and operators are not yet provisioned. For production, configure independent hosts/operators and appropriately distributed voting power, secure private key custody, backups, monitoring and incident procedures.
+For production, configure independent hosts/operators, appropriately distributed voting power, secure key custody, backups, monitoring and incident procedures. HOSTKEY validator services and the read-only observation tunnel are boot-enabled. No raw P2P or RPC is publicly exposed.
 
 ## Monitoring
 Use live status and verify freshness, chain ID, current height, commit signatures, total signed voting power, and both RPC observations. Never equate an active process with a bonded validator. Read-path RPC fallback was exercised without stopping the chain. This does not establish resilience to host loss or loss of quorum.
@@ -17,3 +17,6 @@ Use live status and verify freshness, chain ID, current height, commit signature
 6. Publish release hashes and mainnet operator documentation only after approval.
 
 Current state is a staging candidate. No public mainnet or real funds should be accepted through these services.
+
+## 2026-12-28 — R5B verification
+See [Internal production-readiness checklist and verification matrix](production-readiness-verification.md) for the observed live R2 state, deployed R4 wallet/RPC fixes, qualified security checks, staged R5B test evidence and explicit outstanding release gates. R5B is not deployed to live validators; independent audit, signed genesis and mainnet remain pending.

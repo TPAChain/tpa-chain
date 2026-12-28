@@ -1,0 +1,5 @@
+{
+  "status": "PASS",
+  "checks": 9,
+  "scope": "Synthetic public key inputs; offline no production signing or broadcasting"
+}

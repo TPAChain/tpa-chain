@@ -1,0 +1,114 @@
+{
+  "status": "PASS_RECOVERY_FIXTURE_WITH_AUDIT_FINDINGS",
+  "checks": [
+    {
+      "name": "Builder rejects duplicate keys, pubkey mismatch and reduced production delay; production model fixed at 14 days",
+      "pass": true
+    },
+    {
+      "name": "SDK validates eight groups, twelve policy accounts, four grants and unchanged vault allocations",
+      "pass": true
+    },
+    {
+      "name": "isolated fixture started on loopback",
+      "pass": true
+    },
+    {
+      "name": "All live policy administrators and empty recovery account balances match intended separation",
+      "pass": true
+    },
+    {
+      "name": "Three daily votes retain ordinary rotation; two votes rejected",
+      "pass": true
+    },
+    {
+      "name": "Daily grant does not authorize changing group administrator",
+      "pass": true
+    },
+    {
+      "name": "Daily grant cannot modify its own recovery guardians",
+      "pass": true
+    },
+    {
+      "name": "Daily grant cannot modify another vault",
+      "pass": true
+    },
+    {
+      "name": "Two recovery votes cannot replace lost primary keys",
+      "pass": true
+    },
+    {
+      "name": "Three recovery votes before the timelock cannot rotate",
+      "pass": true,
+      "executionCode": 0,
+      "status": "PROPOSAL_STATUS_ACCEPTED",
+      "executor": "PROPOSAL_EXECUTOR_RESULT_FAILURE"
+    },
+    {
+      "name": "Recovered three unavailable primary keys in community with no signature from lost primary keys",
+      "pass": true
+    },
+    {
+      "name": "Recovered three unavailable primary keys in treasury with no signature from lost primary keys",
+      "pass": true
+    },
+    {
+      "name": "Recovered three unavailable primary keys in validator_reserve with no signature from lost primary keys",
+      "pass": true
+    },
+    {
+      "name": "Recovered three unavailable primary keys in liquidity with no signature from lost primary keys",
+      "pass": true
+    },
+    {
+      "name": "Recovery policy has no direct or delegated authority to send vault funds",
+      "pass": true,
+      "executionCode": 0
+    },
+    {
+      "name": "Pre-recovery proposal cannot spend with obsolete membership",
+      "pass": true
+    },
+    {
+      "name": "Old signer rejected; recovered daily quorum can spend unlocked funds",
+      "pass": true
+    },
+    {
+      "name": "Vesting survived recovery; locked payout denied: community",
+      "pass": true
+    },
+    {
+      "name": "Vesting survived recovery; locked payout denied: validator_reserve",
+      "pass": true
+    },
+    {
+      "name": "Vesting survived recovery; locked payout denied: liquidity",
+      "pass": true
+    },
+    {
+      "name": "AUDIT FINDING REPRODUCED: daily quorum can delegate future transfers to one key",
+      "pass": true,
+      "severity": "HIGH",
+      "releaseBlocker": true
+    }
+  ],
+  "productionGenesisFinalized": false,
+  "productionKeysUsed": false,
+  "liveServicesChanged": false,
+  "fixtureChain": "tpa-emergency-fixture-c17bf0a4c7",
+  "allFourVaultsRecovered": true,
+  "simulatedMissingPrimaryKeysPerVault": 3,
+  "productionDelaySeconds": 1209600,
+  "fixtureDelaySeconds": 15,
+  "productionIntegrationTested": false,
+  "publicIntegrationTested": false,
+  "externalSignersEnrolled": 0,
+  "recoveryGuardiansEnrolled": 0,
+  "releaseBlockers": [
+    "Daily group quorum can grant single-key future bank authorization; enforce on-chain allowlist or independently review alternative.",
+    "Recovery group governance quorum can change its own policies after delay; independent controls required.",
+    "32-byte address compatibility, fee funding, production genesis integration, real provider verification and independent audit pending."
+  ],
+  "fixtureDaemonStopped": true,
+  "fixturePrivateFilesDeleted": true
+}

@@ -5,7 +5,7 @@ This repository provides verification materials for technical pre-review: native
 ## Current limitations
 - Chain ID tpa-testnet-1 is a testnet, not mainnet.
 - No circulating production TPA, exchange market price, live listing, deposit or withdrawal integration is claimed.
-- Both hosted validator processes run on one VPS. Two additional deployments are planned; independent validators are not yet established.
+- Four hosted testnet validators are active across two providers (Contabo and HOSTKEY). Distinct consensus keys and cross-host matching commits are verified; operator independence and voting-power distribution remain production gates. [Evidence](../evidence/four-validator-verification-20261226.json).
 - Production genesis, signed release, independent security review, operations and applicable regulatory/exchange onboarding checks remain gates.
 - No production RPC, exchange deposit/withdrawal adapter, liquidity or fiat payout is enabled.
 
@@ -20,3 +20,6 @@ The [read-only RPC edge candidate](../scripts/rpc-edge/README.md) implements a n
 
 ## 2026-12-26 testnet deployment and pre-review
 A non-voting RPC node, read gateway and monitoring timer were deployed on the existing testnet VPS. The new node completed synchronization at 01:28 UTC and the local gateway returned HTTP 200. The dedicated testnet gateway is now publicly routed via restricted HTTPS GET at https://tpachain.com/rpc/testnet/ and verified externally. [Live RPC evidence](../evidence/public-testnet-rpc-20261226.json). See [RPC operations](rpc-operations.md), [market integration](market-integration.md), [listing review pack](listing-review-pack.md) and [live testnet transfer evidence](../evidence/live-exchange-verification-20261226.json). No production deposit credit or signed withdrawal was enabled.
+
+## 2026-12-28 — R5B verification
+See [Internal production-readiness checklist and verification matrix](production-readiness-verification.md) for the observed live R2 state, deployed R4 wallet/RPC fixes, qualified security checks, staged R5B test evidence and explicit outstanding release gates. R5B is not deployed to live validators; independent audit, signed genesis and mainnet remain pending.

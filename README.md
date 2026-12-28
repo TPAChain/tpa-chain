@@ -8,8 +8,8 @@ TPA Chain is a native-asset blockchain development project built from the Cosmos
 - Chain ID: `tpa-testnet-1`
 - Native denomination: `utpa` (1 TPA = 1,000,000 utpa)
 - Account prefix: `tpa`; validator prefix: `tpavaloper`
-- Pinned SDK source: v0.50.14; CometBFT v0.38.12
-- Two validators verified in consensus on one VPS; independent operators are not yet verified.
+- Historical pinned source baseline: Cosmos SDK v0.50.14. Hosted daemon release: 0.1.0-security-remediation-r2 (public RPC version metadata 0.38.26). Staged R5B candidate: SDK 0.53.9 / CometBFT 0.38.27; not deployed to live validators.
+- Four active validators across two VPS/providers (two per host, common operator), each 25,750 voting power at the 28 December observation. Independent host and operator quorum is a mainnet release gate. [Historical four-validator evidence](evidence/four-validator-verification-20261226.json).
 - Hosted testnet genesis SHA-256: `1be1c7a80192bcd191c8854e93c9d86db20699a9628a479d52809d6ae0c5436a`.
 
 | Resource | Location |
@@ -24,6 +24,8 @@ TPA Chain is a native-asset blockchain development project built from the Cosmos
 | Whitepaper | https://tpachain.com/whitepaper.pdf |
 
 ## Documentation
+- [Internal production-readiness checklist and verification matrix](docs/production-readiness-verification.md)
+- [R5B public verification evidence](evidence/preproduction-r5b-verification-20261228.json)
 - [Architecture and source provenance](docs/architecture.md)
 - [Build and node operator guide](docs/build-and-node.md)
 - [Public API reference](docs/api.md)

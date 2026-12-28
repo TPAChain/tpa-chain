@@ -25,6 +25,8 @@ curl 'https://tpachain.com/api/testnet/delegations?address=tpa1zr0szrq3g8q3hq3wx
 
 Amounts are strings in `utpa`. Use integer arithmetic, not floating-point, for transfers and reconciliation. Decimal test reward units may be returned by the distribution module. The account endpoint reports spendable bank balances, not delegated amounts. History is a recent indexed view and is not an exhaustive archive.
 
+The status response reports up to four validator RPC observations with host labels, freshRpcCount, totalRpcCount, verifiedRpcCount and verifiedRpcHosts. Cross-check compares finalized commit hashes; fewer available readers are reported without assuming redundancy. The general query backends remain on Contabo.
+
 ## Verification flow
 Obtain transaction details, require result code 0, compare the **expected recipient and exact sum of recorded transfer events in utpa**; do not count fee events as principal. Read status to confirm the chain ID and a current block at or beyond the transaction block. This is a read-only check, not an authenticated customer/payment/order match. No payout, deposit credit, settlement or signing action is authorized through these endpoints.
 

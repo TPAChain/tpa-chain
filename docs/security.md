@@ -8,4 +8,12 @@
 - Never clone a live validator's signing key or reset its signing state. Validate every release and genesis before startup.
 - The current SDK SimApp-based candidate is not independently audited or a production security certification.
 
+- Mainnet treasury custody is under redesign: 3-of-5 keys across three organizational control domains, not five independent organizations. Old candidates are historical; new external custody and independent review of the tested quorum-controlled SDK group candidate are mandatory before funding. The isolated chain passed 17 checks; no production keys used and no live services changed. See [treasury custody redesign](treasury-custody.md).
+
 See [SECURITY.md](../SECURITY.md) for reporting.
+
+
+Historical 2026-12-27 isolated candidate update (superseded by the live R2 and staged R5B records below): the isolated emergency recovery and consensus-guard candidate using CometBFT 0.38.27/Go 1.26.12 passed 26 integration checks. See [custody design](treasury-custody.md) and [isolated evidence](../evidence/custody-upgraded-test-20261227.json). No deployment, production Genesis, independent audit or launch approval. The public testnet RPC was observed to use CometBFT 0.38.12 at height 58145 with four equal voting powers (25% each); shared host risks remain. Coordinated node upgrade and all remaining release gates are required.
+
+## 2026-12-28 — R5B verification
+See [Internal production-readiness checklist and verification matrix](production-readiness-verification.md) for the observed live R2 state, deployed R4 wallet/RPC fixes, qualified security checks, staged R5B test evidence and explicit outstanding release gates. R5B is not deployed to live validators; independent audit, signed genesis and mainnet remain pending.

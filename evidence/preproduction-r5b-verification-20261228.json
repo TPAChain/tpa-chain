@@ -1,0 +1,58 @@
+{
+  "schema": "tpa-chain-internal-preproduction-verification-v1",
+  "date": "2026-12-28",
+  "status": "MAINNET_HOLD",
+  "network": "tpa-testnet-1",
+  "publicWallet": {
+    "status": "DEPLOYED_VERIFIED_HTTPS",
+    "mode": "TESTNET_READ_ONLY_UNSIGNED_DRAFT",
+    "assetSHA256": {
+      "wallet-live-v2.js": "539c5322586557ef0f7c6be261057ff583ff4e0d3ef0f5d81e9b40f2935b3d93",
+      "product.js": "74259c783ed2412fb908c2bd9e837f5d31fc6a877238f71a0769b556f685b6df"
+    }
+  },
+  "candidate": {
+    "cosmosSDK": "0.53.9",
+    "cometBFT": "0.38.27",
+    "linuxSHA256": "3d6d34d4a7c9e0149593449842dc994e44c1ef0f31980435fdca0f636450d66e",
+    "liveValidatorDeployment": false,
+    "custodyRecoveryChecks": {
+      "passed": 26,
+      "total": 26
+    },
+    "timeoutRegression": "PASS",
+    "coordinatedMigrationFixture": {
+      "status": "PASS",
+      "historicalStatePreserved": true,
+      "supplyPreserved": true
+    },
+    "fourNodeFailureFixture": {
+      "status": "PASS",
+      "oneDownContinues": true,
+      "twoDownHalts": true,
+      "restoredQuorumRecovers": true
+    },
+    "isolatedLinuxHostTests": {
+      "passed": 2,
+      "total": 2,
+      "bothTestTransfersCommitted": true,
+      "fixtureProcessesStopped": true,
+      "temporaryHomesRemoved": true
+    },
+    "vulnerabilityScan": {
+      "remainingModuleFinding": "GO-2025-3442",
+      "vendorFixedBranchVersion": "0.38.17",
+      "usedVersion": "0.38.27",
+      "qualification": "Vendor indicates the fix is present in the 0.38 branch; scanner module-level finding is retained and requires external audit review."
+    }
+  },
+  "productionGates": {
+    "signedGenesis": false,
+    "independentCustodyEnrollment": false,
+    "hostFailureTolerance": false,
+    "independentSecurityAudit": false,
+    "legalReview": false,
+    "mainnetLaunch": false
+  },
+  "note": "Fixtures are isolated, not production funds or independent audit evidence. Two live hosts have 50% voting power each. No exchange listing or real swaps are claimed."
+}

@@ -1,0 +1,95 @@
+{
+  "status": "PASS_ISOLATED_CHAIN",
+  "checks": [
+    {
+      "name": "SDK validates fixture genesis with four group-controlled vaults and actual approved vesting schedule",
+      "pass": true,
+      "vaults": 4
+    },
+    {
+      "name": "isolated fixture chain producing blocks on loopback",
+      "pass": true
+    },
+    {
+      "name": "all four group policies loaded, self-administered, five members and exact funding",
+      "pass": true
+    },
+    {
+      "name": "liquidity 500000 TPA spendable; 4500000 TPA locked across 12 quarterly releases",
+      "pass": true
+    },
+    {
+      "name": "offline rotation request verified fresh public keys, observed self-administration and rejected reused key or wrong admin",
+      "pass": true
+    },
+    {
+      "name": "founder alone cannot change membership",
+      "pass": true
+    },
+    {
+      "name": "two votes cannot execute payment",
+      "pass": true,
+      "executionCode": 0,
+      "status": "PROPOSAL_STATUS_SUBMITTED",
+      "executor": "PROPOSAL_EXECUTOR_RESULT_NOT_RUN"
+    },
+    {
+      "name": "one signer replaced, same address and balance, locked funds unchanged",
+      "pass": true
+    },
+    {
+      "name": "proposal with old membership cannot spend after rotation",
+      "pass": true,
+      "executionCode": 0,
+      "status": "PROPOSAL_STATUS_SUBMITTED",
+      "executor": "PROPOSAL_EXECUTOR_RESULT_NOT_RUN"
+    },
+    {
+      "name": "recover from two missing keys using remaining three, no access to old keys needed",
+      "pass": true
+    },
+    {
+      "name": "removed signer cannot vote on newly submitted transaction",
+      "pass": true
+    },
+    {
+      "name": "three current signers can authorize payment; founder not mandatory",
+      "pass": true
+    },
+    {
+      "name": "even full quorum cannot transfer locked vesting funds",
+      "pass": true,
+      "executionCode": 0,
+      "status": "PROPOSAL_STATUS_ACCEPTED",
+      "executor": "PROPOSAL_EXECUTOR_RESULT_FAILURE"
+    },
+    {
+      "name": "on-chain periodic vesting schedule and stable module credential preserved through rotations",
+      "pass": true
+    },
+    {
+      "name": "actual rotation and spending/vesting check: community",
+      "pass": true
+    },
+    {
+      "name": "actual rotation and spending/vesting check: treasury",
+      "pass": true
+    },
+    {
+      "name": "actual rotation and spending/vesting check: validator_reserve",
+      "pass": true
+    }
+  ],
+  "productionGenesisFinalized": false,
+  "productionKeysUsed": false,
+  "liveServicesChanged": false,
+  "fixtureChain": "tpa-group-fixture-6db4d3e6ab",
+  "actualSdkRotation": true,
+  "allFourVaultsRotated": true,
+  "liquidityVestingPreserved": true,
+  "continuousVestingPreserved": true,
+  "externalSignersEnrolled": 0,
+  "publicIntegrationTested": false,
+  "fixtureDaemonStopped": true,
+  "fixturePrivateFilesDeleted": true
+}

@@ -1,5 +1,5 @@
 # Hosted testnet RPC operations
-Date: 2026-12-26. A separate non-voting full node runs on the existing testnet VPS. Both existing voting processes remain on one host. The new read edge fails closed during sync. At 01:28 UTC on 2026-12-26, the full node completed synchronization; all three same-host processes agreed on the common block and the local read gateway returned HTTP 200. The monitor was healthy with no active alerts. See [verified synchronization evidence](../evidence/rpc-synchronized-20261226.json).
+Date: 2026-12-26. A separate non-voting full node runs on the existing testnet VPS. The initial two voting processes ran on Contabo. Later on 2026-12-26, two additional HOSTKEY voting validators joined consensus. Four RPC status/commit observations are now checked across the two hosts via restricted SSH and GET-only loopback readers. The two original query backends and public read edge remain on Contabo; this does not establish host-level failover. [Four-validator evidence](../evidence/four-validator-verification-20261226.json). The new read edge fails closed during sync. At 01:28 UTC on 2026-12-26, the full node completed synchronization; all three same-host processes agreed on the common block and the local read gateway returned HTTP 200. The monitor was healthy with no active alerts. See [verified synchronization evidence](../evidence/rpc-synchronized-20261226.json).
 
 | Component | Binding | Status |
 |---|---|---|
@@ -20,3 +20,6 @@ On 2026-12-26, external HTTPS checks verified synchronized zero-voting-power tes
 
 ## Upgrades and recovery
 Pin source commit and binary SHA-256, test on a separate fixture, document compatibility and schedule consensus changes via independent review. Verify common block and application hashes before and after. Never restore stale validator signing state or duplicate consensus keys. Rebuild non-voting nodes from verified genesis and authorized snapshots. Verify backup checksums and keep operator keys off public backups. Root-only backup of non-signing stage configuration verified; restart testing limited to gateway. No consensus upgrade or mainnet activation performed.
+
+## 2026-12-28 — R5B verification
+See [Internal production-readiness checklist and verification matrix](production-readiness-verification.md) for the observed live R2 state, deployed R4 wallet/RPC fixes, qualified security checks, staged R5B test evidence and explicit outstanding release gates. R5B is not deployed to live validators; independent audit, signed genesis and mainnet remain pending.

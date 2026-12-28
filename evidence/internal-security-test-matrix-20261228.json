@@ -1,0 +1,224 @@
+{
+  "schema": "tpa-chain-internal-verification-matrix-v1",
+  "date": "2026-12-28",
+  "status": "MAINNET_HOLD",
+  "scope": "Internal security review, controlled fixture tests and public testnet verification; not independent audit or exchange approval.",
+  "live": {
+    "network": "tpa-testnet-1",
+    "observedHeight": 63797,
+    "reportedCometBFTVersion": "0.38.26",
+    "releaseLabel": "0.1.0-security-remediation-r2",
+    "votingPower": [
+      25750,
+      25750,
+      25750,
+      25750
+    ],
+    "physicalValidatorHosts": 2,
+    "fullNodeVotingPower": 0
+  },
+  "candidate": {
+    "cosmosSDK": "0.53.9",
+    "cometBFT": "0.38.27",
+    "linuxSHA256": "3d6d34d4a7c9e0149593449842dc994e44c1ef0f31980435fdca0f636450d66e",
+    "windowsSHA256": "5b83381186029dba81d27c2734a81f5c11c1de1b31d05d884363bf662df742b6",
+    "live": false
+  },
+  "checks": [
+    {
+      "id": "NET-01",
+      "area": "Hosted testnet and non-voting RPC",
+      "status": "DEPLOYED_VERIFIED",
+      "detail": "Four voting processes, one non-voting full node; R2 live release; latest observed height 63797, four equal votes of 25750."
+    },
+    {
+      "id": "NET-02",
+      "area": "Historical transfer / Explorer / staking reads",
+      "status": "LIVE_TESTNET_VERIFIED",
+      "detail": "Native test transfers and matching history, fees, balances, staking and indexed activity; test assets only."
+    },
+    {
+      "id": "RPC-01",
+      "area": "Read-only HTTPS / edge guards R3-R4",
+      "status": "DEPLOYED_VERIFIED",
+      "detail": "7 unittest groups including 500 valid address routes, 10000 randomized paths, 500 valid spendable routes and 2000 malformed spendable routes; loopback/HTTPS retest."
+    },
+    {
+      "id": "RPC-02",
+      "area": "Public HTTP negative checks",
+      "status": "DEPLOYED_VERIFIED",
+      "detail": "8/8 cases on 28 Dec, including one successful Wallet GET, seven denials for unsupported HTTP methods, unexpected parameters, dotfiles and private backup path."
+    },
+    {
+      "id": "WAL-01",
+      "area": "Public Wallet R4",
+      "status": "DEPLOYED_VERIFIED",
+      "detail": "8 browser fixture scenarios; public HTML cache revision and two JS SHA-256 hashes verified through HTTPS."
+    },
+    {
+      "id": "WAL-02",
+      "area": "Local Wallet async cancellation and reveal protection",
+      "status": "ISOLATED_PASS",
+      "detail": "Two reproduced race scenarios fixed and retested; local source and bundle, not a full public/mainnet signing audit."
+    },
+    {
+      "id": "ADM-01",
+      "area": "Local Admin session / CSRF / permissions",
+      "status": "ISOLATED_PASS",
+      "detail": "8 checks including revoked session and concurrent password change; isolated state."
+    },
+    {
+      "id": "WEB-01",
+      "area": "Private website request target regression",
+      "status": "ISOLATED_PASS",
+      "detail": "4 malformed request denials plus healthy request; patched local preview, not a live production pentest."
+    },
+    {
+      "id": "WEB-02",
+      "area": "Public web / TLS / server controls",
+      "status": "DEPLOYED_VERIFIED",
+      "detail": "8 public page responses, selected security headers; WWW nginx configuration checked, firewall active and SSH key-only verified; not all API paths."
+    },
+    {
+      "id": "CMP-01",
+      "area": "Eight component regression suites",
+      "status": "ISOLATED_PASS",
+      "detail": "Pay, BTC/SOL, Ledger fixture, account policy, multicurrency revenue, RPC gateway, exchange deposit verifier and withdrawal rehearsal each exited 0."
+    },
+    {
+      "id": "PAY-01",
+      "area": "Market quote",
+      "status": "LIVE_READ_ONLY_VERIFIED",
+      "detail": "Kraken SOL-to-USDC indicative bid/ask estimate verified; no live swap, payout or fees executed."
+    },
+    {
+      "id": "EX-01",
+      "area": "Deposit proof transport, parsing and fuzzing",
+      "status": "ISOLATED_PASS",
+      "detail": "10 initial and 10 additional denial cases, round trip, stale tip rejection, 4 seeds; 226333 fuzz inputs in 20 s."
+    },
+    {
+      "id": "EX-02",
+      "area": "Exchange deposit and withdrawal rehearsal",
+      "status": "ISOLATED_PASS",
+      "detail": "18 deposit and 15 withdrawal scenarios; no automated credit or real transfer."
+    },
+    {
+      "id": "LED-01",
+      "area": "Ledger and account policy",
+      "status": "ISOLATED_PASS",
+      "detail": "16+ account/vesting/read-only assertions, 4 emulated signature controls; physical mainnet hardware signing not verified."
+    },
+    {
+      "id": "CUST-01",
+      "area": "Historical ordinary rotation",
+      "status": "ISOLATED_PASS_HISTORICAL",
+      "detail": "17 checks on superseded design; earlier emergency fixture 21 checks included discovery of an authorization defect, not a clean security PASS."
+    },
+    {
+      "id": "CUST-02",
+      "area": "R5B emergency recovery / guard",
+      "status": "ISOLATED_PASS",
+      "detail": "26/26 checks on final R5B candidate; recovery of three absent primary keys in all four vaults with distinct recovery quorum and vesting preservation."
+    },
+    {
+      "id": "CUST-03",
+      "area": "Genesis enrollment / release gates",
+      "status": "ISOLATED_PASS",
+      "detail": "40 disposable proof signatures, 7 negative proof cases, 5 topology cases; final production keys and signatures not enrolled."
+    },
+    {
+      "id": "SDK-01",
+      "area": "SDK 0.50 to 0.53.9 scheduled migration",
+      "status": "ISOLATED_PASS",
+      "detail": "One-validator coordinated governance-approved migration, historical state and supply preserved, test transfer after migration."
+    },
+    {
+      "id": "SDK-02",
+      "area": "Four-node R5B quorum failure and recovery",
+      "status": "ISOLATED_PASS",
+      "detail": "One node unavailable: height 15 to 19; two unavailable: height 19 to 19; restored quorum reached 23."
+    },
+    {
+      "id": "SDK-03",
+      "area": "TPA timeout and upstream compatibility",
+      "status": "QUALIFIED_PASS",
+      "detail": "Final R5B timeout regression passed (8 subcases and parent); earlier 11/11 upstream package checks only in compatibility copy, not full original TPA-prefix suite."
+    },
+    {
+      "id": "SDK-04",
+      "area": "R5B Linux staging on both validator hosts",
+      "status": "STAGED_VERIFIED",
+      "detail": "2/2 isolated Linux smokes produced blocks and committed a test transfer; exact SHA-256 checked, disposable homes removed; live validator services unchanged."
+    },
+    {
+      "id": "DEP-01",
+      "area": "R5B Go dependency scan",
+      "status": "QUALIFIED_PASS",
+      "detail": "24 initial unique advisories reduced to one module-level GO-2025-3442; vendor fixes 0.38 branch from 0.38.17, candidate uses 0.38.27. No symbol-level findings in recorded scans, not zero vulnerabilities."
+    },
+    {
+      "id": "DEP-02",
+      "area": "Wallet dependency scan",
+      "status": "SCAN_PASS",
+      "detail": "npm audit recorded zero known advisories 27 Dec; not proof of security."
+    },
+    {
+      "id": "SEC-01",
+      "area": "Secret pattern scan",
+      "status": "QUALIFIED_PASS",
+      "detail": "Selected public snapshot/repository files and historical revisions checked; no selected pattern hits. Scope-limited, not exhaustive."
+    },
+    {
+      "id": "INF-01",
+      "area": "Validator SSH/firewall hardening",
+      "status": "DEPLOYED_VERIFIED",
+      "detail": "Key-only SSH and restrictive firewall verified on both VPS; host failure tolerance remains open."
+    },
+    {
+      "id": "SDK-05",
+      "area": "Four-node scheduled SDK migration",
+      "status": "INCOMPLETE_PAUSED",
+      "detail": "Four ephemeral votes passed governance scheduling; rehearsal deliberately stopped before upgrade execution at owner request. Not a migration PASS."
+    },
+    {
+      "id": "SDK-06",
+      "area": "R5B live testnet migration",
+      "status": "PENDING",
+      "detail": "Candidate staged, not live. Owner paused migration pending documentation."
+    },
+    {
+      "id": "INF-02",
+      "area": "Whole-host failure tolerance",
+      "status": "PENDING",
+      "detail": "Two voting nodes per host: loss of either host removes 50% of power and halts finalization. Four separate VPS planned before mainnet."
+    },
+    {
+      "id": "GEN-01",
+      "area": "Final production genesis and external custody",
+      "status": "PENDING",
+      "detail": "100m proposed allocation approved; 0 verified new external custody seats/guardians at recorded enrollment gate; exact signed genesis and real gentx ceremony pending."
+    },
+    {
+      "id": "SEC-02",
+      "area": "Independent security audit / legal review",
+      "status": "PENDING",
+      "detail": "No independent audit or legal conclusion; final release must be evaluated."
+    },
+    {
+      "id": "FIN-01",
+      "area": "Production signing, payment, deposit/withdrawal and swap",
+      "status": "PENDING",
+      "detail": "No real financial execution, licensed integrations, exchange credit or production market; partner/compliance and end-to-end integration gates open."
+    },
+    {
+      "id": "REL-01",
+      "area": "Mainnet and exchange listing",
+      "status": "PENDING",
+      "detail": "No mainnet, no live coin issuance, no listing approval. Explicit launch authorization required."
+    }
+  ],
+  "productionKeysUsedInFixtures": false,
+  "independentAuditCompleted": false,
+  "launchAuthorized": false
+}

@@ -1,0 +1,89 @@
+{
+  "verifiedAtUtc": "2026-12-26T17:38:23.563207+00:00",
+  "chainId": "tpa-testnet-1",
+  "scope": "Hosted testnet; two VPS, common operator; not production mainnet",
+  "validatorCount": 4,
+  "nodeObservations": [
+    {
+      "name": "Validator 1",
+      "host": "Contabo",
+      "consensusAddress": "B312795E01C7ECA91B5A211B6478F91299EED812",
+      "responding": true,
+      "height": "44141",
+      "catchingUp": false,
+      "freshBlock": true
+    },
+    {
+      "name": "Validator 2",
+      "host": "Contabo",
+      "consensusAddress": "A86BC6D4159AB1957C232AEF8C78FF37673D7D59",
+      "responding": true,
+      "height": "44141",
+      "catchingUp": false,
+      "freshBlock": true
+    },
+    {
+      "name": "Validator 3",
+      "host": "HOSTKEY NL",
+      "consensusAddress": "EAB3D21AC3EBB2E396A127C58DA1DD8740B48AAC",
+      "responding": true,
+      "height": "44141",
+      "catchingUp": false,
+      "freshBlock": true
+    },
+    {
+      "name": "Validator 4",
+      "host": "HOSTKEY NL",
+      "consensusAddress": "DA284D0F3E7CA16EC4047076D8BBAD0DB23EA3BC",
+      "responding": true,
+      "height": "44141",
+      "catchingUp": false,
+      "freshBlock": true
+    }
+  ],
+  "validators": [
+    {
+      "address": "B312795E01C7ECA91B5A211B6478F91299EED812",
+      "votingPower": "100000"
+    },
+    {
+      "address": "A86BC6D4159AB1957C232AEF8C78FF37673D7D59",
+      "votingPower": "1000"
+    },
+    {
+      "address": "DA284D0F3E7CA16EC4047076D8BBAD0DB23EA3BC",
+      "votingPower": "1000"
+    },
+    {
+      "address": "EAB3D21AC3EBB2E396A127C58DA1DD8740B48AAC",
+      "votingPower": "1000"
+    }
+  ],
+  "liveCommitVerification": {
+    "height": "44140",
+    "hash": "18F487006F5FD6C21465697B7D10BA72D03DD5AED8BBC257667EEA59349858B5",
+    "signerCount": 4,
+    "validatorCount": 4,
+    "signedPower": "103000",
+    "totalPower": "103000",
+    "agreement": "matching-finalized-block",
+    "verifiedRpcCount": 4,
+    "verifiedRpcHosts": [
+      "Contabo",
+      "HOSTKEY NL"
+    ]
+  },
+  "fourSignatureBlock": {
+    "height": "44065",
+    "hash": "F55D2A88AB9ABA8F0E2C56C790AEC1B6222731B28047C5E9A543319FACBC0325",
+    "signers": [
+      "B312795E01C7ECA91B5A211B6478F91299EED812",
+      "A86BC6D4159AB1957C232AEF8C78FF37673D7D59",
+      "DA284D0F3E7CA16EC4047076D8BBAD0DB23EA3BC",
+      "EAB3D21AC3EBB2E396A127C58DA1DD8740B48AAC"
+    ]
+  },
+  "mainnetLive": false,
+  "independentOperatorsVerified": false,
+  "votingPowerConcentrated": true
+}

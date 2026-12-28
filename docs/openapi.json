@@ -14,7 +14,7 @@
     "/status": {
       "get": {
         "summary": "Live status and consensus",
-        "description": "Fresh chain status, two RPC observations, finalized commit verification, validators, recent blocks and indexed transactions.",
+        "description": "Fresh hosted testnet status, up to four RPC observations across two providers, finalized commit cross-check, validators, recent blocks and indexed transactions.",
         "parameters": [],
         "responses": {
           "200": {

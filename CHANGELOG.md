@@ -11,3 +11,14 @@
 - Dedicated non-voting testnet RPC node, loopback read edge and monitoring staged on existing host.
 - Live public testnet and indicative market quote checks, historic transfer verification and unsigned withdrawal test reference.
 - Technical listing pre-review package. Mainnet and public dedicated RPC remain inactive.
+
+## 2026-12-26 ? four-validator hosted testnet
+- Registered validators 3 and 4 on HOSTKEY Netherlands; four distinct consensus keys on two VPS.
+- Verified block 44065 with all four signatures and matching status/commit views across both providers.
+- Updated live website, public API metadata and listing technical pre-review. Independent operator quorum, mainnet and audit remain outstanding.
+
+## 2026-12-28 — R5B verification
+- Public Wallet R4 and R3/R4 read-only RPC fixes verified over HTTPS; public HTTP and quote checks passed.
+- R5B isolated SDK migration, custody recovery, timeout and quorum tests passed; Linux candidate staged and smoke-tested on both validator hosts.
+- Four-node scheduled migration rehearsal paused before upgrade execution; live migration and physical fault-domain separation remain pending.
+- [Published scope-limited verification checklist](docs/production-readiness-verification.md) and machine-readable evidence. No independent audit or mainnet launch.
