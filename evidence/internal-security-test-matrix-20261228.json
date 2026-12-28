@@ -29,7 +29,7 @@
       "id": "NET-01",
       "area": "Hosted testnet and non-voting RPC",
       "status": "DEPLOYED_VERIFIED",
-      "detail": "Four voting processes, one non-voting full node; R2 live release; latest observed height 63797, four equal votes of 25750."
+      "detail": "Four voting processes, one non-voting full node; R2 live release; latest observed height 64057, four equal votes of 25750."
     },
     {
       "id": "NET-02",
