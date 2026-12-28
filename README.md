@@ -23,6 +23,10 @@ TPA Chain is a native-asset blockchain development project built from the Cosmos
 | Wallet | https://tpachain.com/wallet/ |
 | Whitepaper (v0.5, updated 28 Dec 2026) | [HTML](https://tpachain.com/whitepaper/) · [PDF](https://tpachain.com/whitepaper.pdf) · [repository snapshot](docs/whitepaper/README.md) |
 
+## Official project channels
+
+TPA Chain's public project repository is maintained under the [TPAChain organization](https://github.com/TPAChain). The official project website is https://tpachain.com and the public project contact is support@trading-pro-analytic.com. Use these channels for technical, security and partnership enquiries; unrelated personal repositories are not official TPA Chain resources.
+
 ## Documentation
 - [Internal production-readiness checklist and verification matrix](docs/production-readiness-verification.md)
 - [R5B public verification evidence](evidence/preproduction-r5b-verification-20261228.json)
