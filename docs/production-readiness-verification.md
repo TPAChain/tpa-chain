@@ -9,13 +9,13 @@
 - [x] Live indicative market quote read and public HTTP rejection checks.
 - [x] R5B candidate built, dependency scan and isolated custody, timeout, migration and failover rehearsals run.
 - [x] Isolated Linux R5B tests on both current validator VPS passed; candidate staged, not installed as live validator.
-- [ ] Complete four-validator scheduled SDK migration rehearsal (paused before activation).
-- [ ] Deploy R5B to existing testnet after authorized coordinated upgrade and verify final state.
+- [x] Complete four-validator scheduled SDK migration rehearsal (full isolated migration passed; historical state and supply preserved).
+- [ ] Deploy R5B to existing testnet and verify final state (proposal #1 in voting, 4/4 YES; conditional block 82997).
 - [ ] Four independent physical failure domains and verified independent operators; host-level failover exercise.
 - [ ] External production signer/guardian enrollment, final signed production Genesis and final release hash.
 - [ ] Independent security audit, legal review, production integrations, mainnet authorization and exchange listing.
 
-The public testnet was observed at height 63797 with four voting powers of 25,750 each, a non-voting RPC node and runtime CometBFT status metadata 0.38.26. The daemon release label is 0.1.0-security-remediation-r2. The R5B candidate is Cosmos SDK 0.53.9 / CometBFT 0.38.27 and remains staged. SDK 0.53 is a security-maintenance bridge, not a claim of full current upstream support. The current architecture has two equal-power validators per host; either host failing removes 50% of the voting power and halts finalization. Separate hosts and independent operation are a planned mainnet release gate.
+The public testnet was observed at height 64057 with four voting powers of 25,750 each, a non-voting RPC node and runtime CometBFT status metadata 0.38.26. The daemon release label is 0.1.0-security-remediation-r2. The R5B candidate is Cosmos SDK 0.53.9 / CometBFT 0.38.27 and remains staged. SDK 0.53 is a security-maintenance bridge, not a claim of full current upstream support. The current architecture has two equal-power validators per host; either host failing removes 50% of the voting power and halts finalization. Separate hosts and independent operation are a planned mainnet release gate.
 
 ## Scope and results
 
@@ -23,7 +23,7 @@ DEPLOYED_VERIFIED and LIVE_TESTNET_VERIFIED mean the particular change or behavi
 
 | ID | Area | Status | Evidence / limitation |
 |---|---|---|---|
-| NET-01 | Hosted testnet and non-voting RPC | DEPLOYED_VERIFIED | Four voting processes, one non-voting full node; R2 live release; latest observed height 63797, four equal votes of 25750. |
+| NET-01 | Hosted testnet and non-voting RPC | DEPLOYED_VERIFIED | Four voting processes, one non-voting full node; R2 live release; latest observed height 64057, four equal votes of 25750. |
 | NET-02 | Historical transfer / Explorer / staking reads | LIVE_TESTNET_VERIFIED | Native test transfers and matching history, fees, balances, staking and indexed activity; test assets only. |
 | RPC-01 | Read-only HTTPS / edge guards R3-R4 | DEPLOYED_VERIFIED | 7 unittest groups including 500 valid address routes, 10000 randomized paths, 500 valid spendable routes and 2000 malformed spendable routes; loopback/HTTPS retest. |
 | RPC-02 | Public HTTP negative checks | DEPLOYED_VERIFIED | 8/8 cases on 28 Dec, including one successful Wallet GET, seven denials for unsupported HTTP methods, unexpected parameters, dotfiles and private backup path. |
@@ -48,8 +48,8 @@ DEPLOYED_VERIFIED and LIVE_TESTNET_VERIFIED mean the particular change or behavi
 | DEP-02 | Wallet dependency scan | SCAN_PASS | npm audit recorded zero known advisories 27 Dec; not proof of security. |
 | SEC-01 | Secret pattern scan | QUALIFIED_PASS | Selected public snapshot/repository files and historical revisions checked; no selected pattern hits. Scope-limited, not exhaustive. |
 | INF-01 | Validator SSH/firewall hardening | DEPLOYED_VERIFIED | Key-only SSH and restrictive firewall verified on both VPS; host failure tolerance remains open. |
-| SDK-05 | Four-node scheduled SDK migration | INCOMPLETE_PAUSED | Four ephemeral votes passed governance scheduling; rehearsal deliberately stopped before upgrade execution at owner request. Not a migration PASS. |
-| SDK-06 | R5B live testnet migration | PENDING | Candidate staged, not live. Owner paused migration pending documentation. |
+| SDK-05 | Four-node scheduled SDK migration | ISOLATED_PASS | Full four-validator isolated scheduled migration passed: governance-approved height 160, four old nodes halted, R5B resumed at block 165 with matching hashes and historical anchor, unchanged supply and four equal validators. No production keys used. |
+| SDK-06 | R5B live testnet migration | PENDING | Proposal #1 submitted on tpa-testnet-1; all four YES votes confirmed, tally 103000000000 utpa. Voting ends 2026-12-29 01:38:07 UTC; conditional activation height 82997. Both host migration timers armed and dry-run verified. R2 still live; actual migration and post-upgrade verification pending. |
 | INF-02 | Whole-host failure tolerance | PENDING | Two voting nodes per host: loss of either host removes 50% of power and halts finalization. Four separate VPS planned before mainnet. |
 | GEN-01 | Final production genesis and external custody | PENDING | 100m proposed allocation approved; 0 verified new external custody seats/guardians at recorded enrollment gate; exact signed genesis and real gentx ceremony pending. |
 | SEC-02 | Independent security audit / legal review | PENDING | No independent audit or legal conclusion; final release must be evaluated. |
@@ -69,3 +69,9 @@ DEPLOYED_VERIFIED and LIVE_TESTNET_VERIFIED mean the particular change or behavi
 Internal methods: manual code and permission review, controlled negative and integration tests, state preservation, quorum simulations, parser fuzzing, dependency scanning, HTTP configuration checks, regression and selected deployment hash verification. The scope is informed by [Cosmos Security](https://github.com/cosmos/security), [Cosmos SDK audits](https://docs.cosmos.network/sdk/latest/security/audits), [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/), [WSTG](https://owasp.org/www-project-web-security-testing-guide/) and [API Security](https://owasp.org/www-project-api-security/). See the [CometBFT advisory](https://github.com/cometbft/cometbft/security/advisories/GHSA-22qq-3xwm-r5x4) for the module-level scanner qualification. No claim is made that this exactly duplicates the undisclosed procedures of an external auditor.
 
 A frozen production build and signed genesis, actual custody operators, independent fault domains and redundant RPC, end-to-end financial integrations, broader fuzz and invariant tests, load/backup recovery exercises, physical signing devices and independent security and legal reviews remain release gates. No public production TPA trading or exchange approval is claimed.
+
+### R5B scheduled upgrade — 28 December follow-up
+
+Proposal #1 submitted on tpa-testnet-1; all four YES votes confirmed, tally 103000000000 utpa. Voting ends 2026-12-29 01:38:07 UTC; conditional activation height 82997. Both host migration timers armed and dry-run verified. R2 still live; actual migration and post-upgrade verification pending.
+
+[Full four-node rehearsal and live scheduling evidence](../evidence/r5b-scheduled-upgrade-20261228.json). Actual activation is not yet verified. Financial operations remain disabled until independent audit and legal review, followed by explicit authorization. No mainnet change.

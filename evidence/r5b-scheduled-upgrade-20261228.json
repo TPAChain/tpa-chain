@@ -1,0 +1,67 @@
+{
+  "schema": "tpa-chain-r5b-scheduled-upgrade-v1",
+  "date": "2026-12-28",
+  "network": "tpa-testnet-1",
+  "status": "VOTING_PERIOD_NOT_DEPLOYED",
+  "fixture": {
+    "status": "PASS_FOUR_NODE_COORDINATED_SDK_MIGRATION_R5B",
+    "chain": "tpa-upgrade-fixture-e20c4748cd43",
+    "genesisHash": "e0cfd40706e890d15e9808bd1d98cffe47b4b27c5d830b7fee22b221cdcdb307",
+    "before": {
+      "height": 7,
+      "hash": "B16B9576BF4CC98F3499677B4B1DB358CD1D340916CF117A970595C501D3168F",
+      "appHash": "160FC0A53F2479611DC01F95B7214C26DC8DF242B0011A383426A002CA9E6CF7",
+      "validators": 4,
+      "power": "1000"
+    },
+    "anchor": {
+      "height": 155,
+      "hash": "EC434A3BD5EF78A28203175BA95B452ECB35C9DE18D7F741097174AB88DB57C5",
+      "appHash": "D2BD53486849BA7F2E71E16BD3E42CF01ED168651EEF6788077615F3D3039FC4",
+      "validators": 4,
+      "power": "1000"
+    },
+    "after": {
+      "height": 165,
+      "hash": "BAAEC74CE5E2E55360DCE0BF8F1218E3DE56270A4ED196835AC49059FA7622F9",
+      "appHash": "0D94312A79E0DC566BDAF132CB57EE3086F90EDFC7E0829F0FF5F01229C990A0",
+      "validators": 4,
+      "power": "1000"
+    },
+    "upgradeHeight": 160,
+    "supplyPreserved": true,
+    "productionKeysUsed": false,
+    "actualTestnetChanged": false
+  },
+  "live": {
+    "proposalId": 1,
+    "proposalTx": "3196AC98623317F6354A1EAE2A5626A5CF682903C1A78A4883524AA89ABCCE56",
+    "voteTxs": [
+      "98E9E4266B5137F3B6A24C2301911BD46507786CBA011B4CD66B0F038A8B0328",
+      "C06F4E826C470835802FA457705816086935A7F49B65675BBB636D90AED35F7A",
+      "9D8BBB5E695C4C3B0FB711905F61359FBE69144D7FE9175A1E79D35A6E0F7665",
+      "6D358BC9C3BD623AF2C5D29D09BF8958C47DB8A2F5D2DD993FF262ADEA213246"
+    ],
+    "yesVotes": 4,
+    "yesVotingPowerBaseUnits": "103000000000",
+    "noVotes": 0,
+    "expedited": true,
+    "votingEndUTC": "2026-12-29T01:38:07Z",
+    "activationHeight": 82997,
+    "observedHeight": 64057,
+    "liveCometBFT": "0.38.26",
+    "candidateSHA256": "3d6d34d4a7c9e0149593449842dc994e44c1ef0f31980435fdca0f636450d66e",
+    "anchor": {
+      "hash": "61D005A009D619508D6EA8C2079B766D857FA2003FCB4319C90DFDBCCF239A65",
+      "appHash": "2C9FD5FB9FC15D0C685E76BF038AC6C88AFAC24E3BB490CD2D2F0F124F448A41",
+      "height": 63997
+    },
+    "armedHosts": 2,
+    "preflightPassedNodes": 5,
+    "backupAtPlannedHalt": true,
+    "actualMigrationCompleted": false,
+    "postUpgradeVerificationCompleted": false,
+    "mainnetChanged": false
+  },
+  "remaining": "Full live migration, post-upgrade verification, whole-host fault-domain separation, production genesis and external custody, independent security audit and legal review."
+}

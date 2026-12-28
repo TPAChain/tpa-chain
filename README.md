@@ -26,6 +26,7 @@ TPA Chain is a native-asset blockchain development project built from the Cosmos
 ## Documentation
 - [Internal production-readiness checklist and verification matrix](docs/production-readiness-verification.md)
 - [R5B public verification evidence](evidence/preproduction-r5b-verification-20261228.json)
+- [R5B full four-validator rehearsal and scheduled testnet upgrade](evidence/r5b-scheduled-upgrade-20261228.json)
 - [Architecture and source provenance](docs/architecture.md)
 - [Build and node operator guide](docs/build-and-node.md)
 - [Public API reference](docs/api.md)

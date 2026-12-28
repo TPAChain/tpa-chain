@@ -5,7 +5,7 @@
   "scope": "Internal security review, controlled fixture tests and public testnet verification; not independent audit or exchange approval.",
   "live": {
     "network": "tpa-testnet-1",
-    "observedHeight": 63797,
+    "observedHeight": 64057,
     "reportedCometBFTVersion": "0.38.26",
     "releaseLabel": "0.1.0-security-remediation-r2",
     "votingPower": [
@@ -178,14 +178,14 @@
     {
       "id": "SDK-05",
       "area": "Four-node scheduled SDK migration",
-      "status": "INCOMPLETE_PAUSED",
-      "detail": "Four ephemeral votes passed governance scheduling; rehearsal deliberately stopped before upgrade execution at owner request. Not a migration PASS."
+      "status": "ISOLATED_PASS",
+      "detail": "Full four-validator isolated scheduled migration passed: governance-approved height 160, four old nodes halted, R5B resumed at block 165 with matching hashes and historical anchor, unchanged supply and four equal validators. No production keys used."
     },
     {
       "id": "SDK-06",
       "area": "R5B live testnet migration",
       "status": "PENDING",
-      "detail": "Candidate staged, not live. Owner paused migration pending documentation."
+      "detail": "Proposal #1 submitted on tpa-testnet-1; all four YES votes confirmed, tally 103000000000 utpa. Voting ends 2026-12-29 01:38:07 UTC; conditional activation height 82997. Both host migration timers armed and dry-run verified. R2 still live; actual migration and post-upgrade verification pending."
     },
     {
       "id": "INF-02",
