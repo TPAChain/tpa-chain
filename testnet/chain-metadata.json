@@ -91,10 +91,10 @@
     "support": "support@trading-pro-analytic.com",
     "network": "https://tpachain.com/network/",
     "explorer": "https://tpachain.com/explorer/",
-    "sourceRepository": "https://github.com/tomi-bot-ai/tpa-chain",
-    "testnetDocumentationRelease": "https://github.com/tomi-bot-ai/tpa-chain/releases/tag/v0.1.0-testnet-docs",
+    "sourceRepository": "https://github.com/TPAChain/tpa-chain",
+    "testnetDocumentationRelease": "https://github.com/TPAChain/tpa-chain/releases/tag/v0.1.0-testnet-docs",
     "developmentProgress": "https://tpachain.com/launch/",
-    "listingPreReview": "https://github.com/tomi-bot-ai/tpa-chain/blob/main/docs/listing-review-pack.md"
+    "listingPreReview": "https://github.com/TPAChain/tpa-chain/blob/main/docs/listing-review-pack.md"
   },
   "asOf": "2026-12-26",
   "progress": {
@@ -110,7 +110,7 @@
     "liveMarketQuotes": "verified indicative Kraken spot estimates; no execution",
     "productionGenesisFinal": false,
     "listingPackage": "technical pre-review, no application or acceptance",
-    "evidence": "https://github.com/tomi-bot-ai/tpa-chain/blob/main/docs/listing-review-pack.md",
+    "evidence": "https://github.com/TPAChain/tpa-chain/blob/main/docs/listing-review-pack.md",
     "publicTestnetRpc": "https://tpachain.com/rpc/testnet/"
   }
 }

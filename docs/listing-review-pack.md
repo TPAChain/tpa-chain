@@ -11,7 +11,7 @@ Prepared 2026-12-26; verification status updated 2026-12-28. For early technical
 - Real trading, exchange custody integration, liquidity and TPA market price not verified. Independent audit and legal review outstanding.
 
 ## Resources
-Site https://tpachain.com/ ; explorer https://tpachain.com/explorer/ ; developers https://tpachain.com/developers/ ; wallet https://tpachain.com/wallet/ ; whitepaper https://tpachain.com/whitepaper.pdf ; source https://github.com/tomi-bot-ai/tpa-chain
+Site https://tpachain.com/ ; explorer https://tpachain.com/explorer/ ; developers https://tpachain.com/developers/ ; wallet https://tpachain.com/wallet/ ; whitepaper https://tpachain.com/whitepaper.pdf ; source https://github.com/TPAChain/tpa-chain
 [API](api.md), [architecture](architecture.md), [build](build-and-node.md), [tokenomics](tokenomics.md), [security](security.md), [RPC operations](rpc-operations.md), [testnet genesis](../testnet/genesis.json), [integration evidence](../evidence/live-integration-20261226.json), [historical testnet transfer evidence](../evidence/live-exchange-verification-20261226.json).
 
 ## Exchange integration
