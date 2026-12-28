@@ -23,3 +23,6 @@ Pin source commit and binary SHA-256, test on a separate fixture, document compa
 
 ## 2026-12-28 — R5B verification
 See [Internal production-readiness checklist and verification matrix](production-readiness-verification.md) for the observed live R2 state, deployed R4 wallet/RPC fixes, qualified security checks, staged R5B test evidence and explicit outstanding release gates. R5B is not deployed to live validators; independent audit, signed genesis and mainnet remain pending.
+
+## 2026-12-28 - public roadmap verification
+The dedicated HTTPS endpoint returned a synchronized, non-voting tpa-testnet-1 node (CometBFT RPC metadata 0.38.26) at observed height 64,211. The public network roadmap marks RPC & operations as Verified / public HTTPS for the hosted testnet. This does not represent a production mainnet RPC or independent host-level failover. [Whitepaper v0.5 status snapshot](whitepaper/README.md).
