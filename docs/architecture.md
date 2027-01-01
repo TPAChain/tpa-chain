@@ -1,6 +1,10 @@
 # Architecture and provenance
 
-## Protocol
+## Current hosted implementation (2 January 2027)
+
+R5B testnet release label 0.53.9-tpa-r5b, linked CometBFT v0.38.27, RPC metadata 0.38.26. Four equal-power validators on two providers plus a non-voting read node; recovery after upgrade 82997 verified 30 December. [Current source delta](../source/tpa-chain-r5b.patch) and [recovery evidence](testnet-recovery-20261230.md).
+
+## Historical R2 protocol baseline
 The daemon is derived from Cosmos SDK SimApp, not a new consensus algorithm or ERC-20 contract. It uses native SDK bank, staking, distribution, governance and other inherited modules with CometBFT 0.38.12.
 
 | Component | Verified source |
@@ -17,12 +21,11 @@ The actual TPA source delta changes five upstream files: application name, CLI c
 
 ## Hosted topology
 
-Validator 1 and validator 2 run as distinct non-root system services with distinct consensus keys, data directories and loopback RPC/P2P endpoints. Both run on a single physical hosting failure domain. The public website uses a restricted SSH bridge (read-only, source-bound, forced command) to retrieve approved JSON views; raw RPC and P2P remain private.
-
-The read bridge probes both loopback RPCs, requires fresh blocks, compares a common finalized block when both are healthy, and reports current commit signatures. It can select the second RPC if the first fails. This is read-path failover only; consensus may halt if voting power cannot reach quorum.
+Four voting processes across Contabo and HOSTKEY Netherlands, two per host and one common operator. Restricted HTTPS query/RPC edge, dedicated non-voting full node, raw ports private. Equal voting power means losing either host may halt finalization. [Live status](https://tpachain.com/network/).
 
 ## Service separation
 - Explorer: blocks, indexed transactions, event-derived amounts/fees, account reads, recent history.
-- Wallet: public address verification, history, balances, staking reads, unsigned testnet transfer preparation.
+- Wallet: native testnet read tools, local encrypted external-network vault, public live balances, scoped signing and partner swap order flow; see [current application status](application-status-20270102.md).
+- Market: CoinLore scanner, charts, local watchlist and alerts.
 - TPA Pay: testnet transfer matching, no payout or credit.
 - Native testnet and commercial Trading Pro Analytic applications are separate.

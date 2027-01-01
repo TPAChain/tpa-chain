@@ -1,6 +1,10 @@
 # Build and node operator guide
 
-## Requirements
+## Current hosted R5B
+
+The live testnet uses R5B. The historical build helper below builds R2 only. The R5B local source delta has been captured against upstream commit `76c51770122517186c321ff36d34ce9d71cb6545` and checked for clean application against that index. See [source provenance](../source/UPSTREAM.md). An exact reproducible build of the deployed release has not been rerun here. Do not deploy the old R2 helper to live validators.
+
+## Historical R2 build requirements
 Linux x86-64, Git, Go 1.23.12, disk and memory appropriate to chain load. The current VPS size has been sufficient for the low-volume hosted testnet, not a benchmark of production capacity.
 
 Build in a fresh directory:
@@ -24,4 +28,4 @@ Expected: 1be1c7a80192bcd191c8854e93c9d86db20699a9628a479d52809d6ae0c5436a.
 ## Joining future networks
 Independent operators need a separate host, fresh local consensus key, approved release/genesis, secure peer connectivity, state synchronization plan, and operator funding for validator registration. Never copy a running consensus private key or decrease its signing state. Public raw RPC and seed/peer endpoints will be documented only after deployment and testing.
 
-This source is a staging candidate, not a production release.
+Native mainnet has not been launched. The historical R2 build is not the current hosted release.

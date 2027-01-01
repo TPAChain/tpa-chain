@@ -1,8 +1,8 @@
 # TPA Chain - technical listing pre-review
-Prepared 2026-12-26; verification status updated 2026-12-28. For early technical due diligence, not a declaration of mainnet availability or exchange acceptance.
+Prepared 2026-12-26; verification status updated 2027-01-02. For early technical due diligence, not a declaration of mainnet availability or exchange acceptance.
 
 ## Asset profile
-- TPA Chain (Trading Pro Analytic): native Cosmos SDK chain development project. Historical pinned SDK 0.50.14; hosted R2 release, staged R5B candidate SDK 0.53.9 / CometBFT 0.38.27.
+- TPA Chain (Trading Pro Analytic): native Cosmos SDK chain development project. Historical SDK 0.50.14; live hosted R5B label 0.53.9-tpa-r5b, linked CometBFT v0.38.27. RPC metadata 0.38.26; exact binary checked.
 - TPA; utpa; six decimals; account prefix tpa; validator operator prefix tpavaloper. No token contract address.
 - Hosted chain tpa-testnet-1; genesis SHA-256 1be1c7a80192bcd191c8854e93c9d86db20699a9628a479d52809d6ae0c5436a. Worthless testnet funds.
 - Mainnet chain ID/genesis hash, release date and production RPC not finalized/activated.
@@ -30,7 +30,7 @@ Final signed production genesis and release; verified vesting/authority and supp
 Issuer identity and approved contacts must be supplied by the project owner through official processes. No application submitted or approval implied. Refresh live evidence before submitting.
 
 
-Historical 2026-12-27 isolated candidate update (superseded by the live R2 and staged R5B records below): the isolated emergency recovery and consensus-guard candidate using CometBFT 0.38.27/Go 1.26.12 passed 26 integration checks. See [custody design](treasury-custody.md) and [isolated evidence](../evidence/custody-upgraded-test-20261227.json). No deployment, production Genesis, independent audit or launch approval. The public testnet RPC was observed to use CometBFT 0.38.12 at height 58145 with four equal voting powers (25% each); shared host risks remain. Coordinated node upgrade and all remaining release gates are required.
+Historical 2026-12-27 isolated candidate update (superseded by the live R5B record below): the isolated emergency recovery and consensus-guard candidate using CometBFT 0.38.27/Go 1.26.12 passed 26 integration checks. See [custody design](treasury-custody.md) and [isolated evidence](../evidence/custody-upgraded-test-20261227.json). No deployment, production Genesis, independent audit or launch approval. The public testnet RPC was observed to use CometBFT 0.38.12 at height 58145 with four equal voting powers (25% each); shared host risks remain. Coordinated node upgrade and all remaining release gates are required.
 
 ## 2026-12-28 — R5B verification
 See [internal verification matrix](production-readiness-verification.md), [live R5B migration and recovery](testnet-recovery-20261230.md) and [current application scope](application-status-20270102.md). R5B is live on testnet since the migration at block 82997 and verified recovery on 30 December. Independent audit, signed production genesis and native mainnet remain pending.

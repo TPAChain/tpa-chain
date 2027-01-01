@@ -44,3 +44,7 @@ Examples:
     curl https://tpachain.com/rpc/testnet/rest/cosmos/base/tendermint/v1beta1/node_info
 
 Expected chain ID tpa-testnet-1; gateway requires a synchronized non-voting node with fresh blocks. Public edge rate limits 3 requests/sec per IP (burst 6), shared upstream additionally limits requests. Respect 429 and use backoff. Public raw ports, signing and broadcasting are disabled. See [RPC operations](rpc-operations.md) and [verified live checks](../evidence/public-testnet-rpc-20261226.json).
+
+## Separate application endpoints (2 January 2027)
+
+The native testnet API above is unchanged. Wallet Watch exposes read-only market, balance and history through `/api/wallet-watch`; ChangeNOW exposes restricted catalog and quote GETs at `/api/changenow/assets` and `/api/changenow/quote`, plus same-origin order creation and capability-protected status in the wallet UI. These are external-network services and not native TPA broadcasting endpoints. See [current application scope](application-status-20270102.md) and [deployed service code](../source/web-20270102/backend/). No funded completion or commission payout has been verified.

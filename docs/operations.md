@@ -16,7 +16,7 @@ Use live status and verify freshness, chain ID, current height, commit signature
 5. Complete independent security testing, operational readiness, incident response, required legal review and exchange-specific integration requirements.
 6. Publish release hashes and mainnet operator documentation only after approval.
 
-Current state is a staging candidate. No public mainnet or real funds should be accepted through these services.
+Current native network is a hosted testnet. Do not send real funds to TPA testnet. External-network wallet and partner order workflows are independently scoped in the application status.
 
 ## 2026-12-28 — R5B verification
 See [internal verification matrix](production-readiness-verification.md), [live R5B migration and recovery](testnet-recovery-20261230.md) and [current application scope](application-status-20270102.md). R5B is live on testnet since the migration at block 82997 and verified recovery on 30 December. Independent audit, signed production genesis and native mainnet remain pending.
