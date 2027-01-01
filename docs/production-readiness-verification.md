@@ -2,6 +2,10 @@
 
 **MAINNET HOLD.** This is a public, scope-limited record of internal security review, remediation and verified testnet operations (R1–R5B). It is not an independent auditor's opinion, certification, legal assessment, or confirmation of exchange listing. No production funds, launch authorization or production key signing was used in the fixtures. Raw private logs, addresses linked to individuals, credentials, and key material are not published.
 
+## Update - 2 January 2027
+
+The table remains the historical 28 December matrix. R5B live verification is now complete (see [recovery](testnet-recovery-20261230.md)); five original areas remain open. New application scope is recorded in [current application status](application-status-20270102.md), not an independent audit.
+
 ## Release checklist
 
 - [x] Hosted testnet with four active equal-power validators, read-only public HTTPS RPC and Explorer.
@@ -10,12 +14,12 @@
 - [x] R5B candidate built, dependency scan and isolated custody, timeout, migration and failover rehearsals run.
 - [x] Isolated Linux R5B tests on both current validator VPS passed; candidate staged, not installed as live validator.
 - [x] Complete four-validator scheduled SDK migration rehearsal (full isolated migration passed; historical state and supply preserved).
-- [ ] Deploy R5B to existing testnet and verify final state (proposal #1 in voting, 4/4 YES; conditional block 82997).
+- [x] Deploy R5B to existing testnet and verify final state (applied 82997, recovery verified 30 December).
 - [ ] Four independent physical failure domains and verified independent operators; host-level failover exercise.
 - [ ] External production signer/guardian enrollment, final signed production Genesis and final release hash.
 - [ ] Independent security audit, legal review, production integrations, mainnet authorization and exchange listing.
 
-The public testnet was observed at height 64057 with four voting powers of 25,750 each, a non-voting RPC node and runtime CometBFT status metadata 0.38.26. The daemon release label is 0.1.0-security-remediation-r2. The R5B candidate is Cosmos SDK 0.53.9 / CometBFT 0.38.27 and remains staged. SDK 0.53 is a security-maintenance bridge, not a claim of full current upstream support. The current architecture has two equal-power validators per host; either host failing removes 50% of the voting power and halts finalization. Separate hosts and independent operation are a planned mainnet release gate.
+Historical observation (28 December): the public testnet was observed at height 64057 with four voting powers of 25,750 each, a non-voting RPC node and runtime CometBFT status metadata 0.38.26. The daemon release label is 0.1.0-security-remediation-r2. The R5B candidate is Cosmos SDK 0.53.9 / CometBFT 0.38.27 and remains staged. SDK 0.53 is a security-maintenance bridge, not a claim of full current upstream support. The current architecture has two equal-power validators per host; either host failing removes 50% of the voting power and halts finalization. Separate hosts and independent operation are a planned mainnet release gate.
 
 ## Scope and results
 
@@ -49,7 +53,7 @@ DEPLOYED_VERIFIED and LIVE_TESTNET_VERIFIED mean the particular change or behavi
 | SEC-01 | Secret pattern scan | QUALIFIED_PASS | Selected public snapshot/repository files and historical revisions checked; no selected pattern hits. Scope-limited, not exhaustive. |
 | INF-01 | Validator SSH/firewall hardening | DEPLOYED_VERIFIED | Key-only SSH and restrictive firewall verified on both VPS; host failure tolerance remains open. |
 | SDK-05 | Four-node scheduled SDK migration | ISOLATED_PASS | Full four-validator isolated scheduled migration passed: governance-approved height 160, four old nodes halted, R5B resumed at block 165 with matching hashes and historical anchor, unchanged supply and four equal validators. No production keys used. |
-| SDK-06 | R5B live testnet migration | PENDING | Proposal #1 submitted on tpa-testnet-1; all four YES votes confirmed, tally 103000000000 utpa. Voting ends 2026-12-29 01:38:07 UTC; conditional activation height 82997. Both host migration timers armed and dry-run verified. R2 still live; actual migration and post-upgrade verification pending. |
+| SDK-06 | R5B live testnet migration | LIVE_TESTNET_VERIFIED | Proposal #1 applied at 82997; matching historical and post-upgrade block/state, four signatures and preserved supply verified 30 December. |
 | INF-02 | Whole-host failure tolerance | PENDING | Two voting nodes per host: loss of either host removes 50% of power and halts finalization. Four separate VPS planned before mainnet. |
 | GEN-01 | Final production genesis and external custody | PENDING | 100m proposed allocation approved; 0 verified new external custody seats/guardians at recorded enrollment gate; exact signed genesis and real gentx ceremony pending. |
 | SEC-02 | Independent security audit / legal review | PENDING | No independent audit or legal conclusion; final release must be evaluated. |
@@ -72,6 +76,6 @@ A frozen production build and signed genesis, actual custody operators, independ
 
 ### R5B scheduled upgrade — 28 December follow-up
 
-Proposal #1 submitted on tpa-testnet-1; all four YES votes confirmed, tally 103000000000 utpa. Voting ends 2026-12-29 01:38:07 UTC; conditional activation height 82997. Both host migration timers armed and dry-run verified. R2 still live; actual migration and post-upgrade verification pending.
+Historical scheduling record: proposal #1 obtained 4/4 YES; applied at height 82997. Live recovery verified on 30 December. See [recovery](testnet-recovery-20261230.md).
 
 [Full four-node rehearsal and live scheduling evidence](../evidence/r5b-scheduled-upgrade-20261228.json). Actual activation is not yet verified. Financial operations remain disabled until independent audit and legal review, followed by explicit authorization. No mainnet change.

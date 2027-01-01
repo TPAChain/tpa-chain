@@ -1,0 +1,69 @@
+{
+  "date": "2027-01-02",
+  "scope": "Internal scoped verification, no independent audit or real funds moved",
+  "testnet": {
+    "chainId": "tpa-testnet-1",
+    "observedAtUtc": "2027-01-01T23:45:52.046355Z",
+    "height": 125488,
+    "commitHeight": 125487,
+    "signatures": 4,
+    "validatorCount": 4,
+    "hosts": 2,
+    "mainnetLive": false,
+    "r5bUpgradeHeight": 82997
+  },
+  "wallet": {
+    "release": "R4a",
+    "public": true,
+    "verified": [
+      "creation and recovery challenge",
+      "encrypted backup restore with matching addresses",
+      "lock/reload/unlock",
+      "EIP6963 mock selection/disconnect",
+      "seven EVM mainnet RPC chain IDs and live balance queries",
+      "native EVM local signing with mocked broadcast",
+      "own-address swap autofill"
+    ],
+    "evm": [
+      "Ethereum",
+      "BNB Smart Chain",
+      "Polygon",
+      "Base",
+      "Arbitrum",
+      "Optimism",
+      "Avalanche"
+    ],
+    "externalBTCAndSOL": "connectors tested with fixtures; SOL live blockhash",
+    "realTransferVerified": false
+  },
+  "market": {
+    "public": true,
+    "provider": "CoinLore",
+    "verified": [
+      "300 assets catalog",
+      "30 scanner rows",
+      "90 daily candles",
+      "local watchlist and alert",
+      "search"
+    ]
+  },
+  "partnerSwap": {
+    "provider": "ChangeNOW",
+    "liveQuotes": true,
+    "unfundedOrdersVerified": true,
+    "trackingVerified": true,
+    "fundedCompletionVerified": false,
+    "commissionPayoutVerified": false
+  },
+  "pending": [
+    "native TPA mainnet",
+    "final signed genesis",
+    "independent operator quorum and fault domains",
+    "independent audit and legal review",
+    "own vault BTC/SOL and token transfers",
+    "fiat activation",
+    "card issuance",
+    "funded end-to-end partner swap and commission payout",
+    "TPA listing"
+  ]
+}

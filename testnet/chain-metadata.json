@@ -11,8 +11,8 @@
     "addressPrefix": "tpa"
   },
   "protocol": {
-    "sdk": "Cosmos SDK source v0.50.14",
-    "consensus": "CometBFT v0.38.12",
+    "sdk": "Historical SDK v0.50.14 baseline; live testnet release 0.53.9-tpa-r5b",
+    "consensus": "Live testnet linked CometBFT v0.38.27; RPC metadata 0.38.26",
     "productionChainIdCandidate": "tpa-mainnet-1",
     "mainnetLive": false,
     "publicRpc": null,
@@ -20,8 +20,8 @@
     "genesisSha256": null,
     "testnet": {
       "chainId": "tpa-testnet-1",
-      "lastVerifiedStatus": "see live status endpoint",
-      "lastVerifiedAtUtc": "2026-12-26T01:56:39Z",
+      "lastVerifiedStatus": "4 validators, height 125488; matching commit at 125487",
+      "lastVerifiedAtUtc": "2027-01-01T23:45:52.046355Z",
       "validatorCount": null,
       "genesisSha256": "1be1c7a80192bcd191c8854e93c9d86db20699a9628a479d52809d6ae0c5436a",
       "genesisUrl": "https://tpachain.com/testnet-genesis.json",
@@ -34,10 +34,10 @@
       "publicReadOnlyApi": "https://tpachain.com/api/testnet/status",
       "networkStatusUrl": "https://tpachain.com/network/",
       "validatorCountSource": "https://tpachain.com/api/testnet/status",
-      "lastVerifiedValidatorCount": 2,
+      "lastVerifiedValidatorCount": 4,
       "twoValidatorVerificationUrl": "https://tpachain.com/testnet-two-validator-verification.json",
-      "sameHost": true,
-      "additionalValidatorDeployments": "Two further deployments planned; independent hosting and operators not verified",
+      "sameHost": false,
+      "additionalValidatorDeployments": "Validators 3 and 4 active on HOSTKEY Netherlands",
       "readOnlyEndpoints": {
         "status": "https://tpachain.com/api/testnet/status",
         "block": "https://tpachain.com/api/testnet/block?height=HEIGHT",
@@ -47,10 +47,15 @@
         "staking": "https://tpachain.com/api/testnet/staking",
         "delegations": "https://tpachain.com/api/testnet/delegations?address=ADDRESS"
       },
-      "readOnlyRpcFallback": "Two verified loopback RPC endpoints on the same VPS; fresh data required; cross-check finalized block when both available",
+      "readOnlyRpcFallback": "Two local query backends on Contabo; four validator RPC status/commit observations across two hosts; raw ports private; query-backend failover remains same-host.",
       "functionalVerificationUrl": "https://tpachain.com/testnet-functional-verification.json",
       "openApiUrl": "https://tpachain.com/testnet-openapi.json",
-      "publicRpcStatusUrl": "https://tpachain.com/rpc/testnet/status"
+      "publicRpcStatusUrl": "https://tpachain.com/rpc/testnet/status",
+      "validatorHosts": [
+        "Contabo",
+        "HOSTKEY NL"
+      ],
+      "fourValidatorVerificationUrl": "https://tpachain.com/testnet-four-validator-verification.json"
     },
     "sdkUpstreamCommit": "f2e6295b662fdb27ea33da1296c29588ccdaab42",
     "sdkTpaSourceCommit": "46165e2c4a161bb614f866a068c8df3b5ebca4a4",
@@ -94,23 +99,30 @@
     "sourceRepository": "https://github.com/TPAChain/tpa-chain",
     "testnetDocumentationRelease": "https://github.com/TPAChain/tpa-chain/releases/tag/v0.1.0-testnet-docs",
     "developmentProgress": "https://tpachain.com/launch/",
-    "listingPreReview": "https://github.com/TPAChain/tpa-chain/blob/main/docs/listing-review-pack.md"
+    "listingPreReview": "https://github.com/TPAChain/tpa-chain/blob/main/docs/listing-review-pack.md",
+    "wallet": "https://tpachain.com/wallet/",
+    "market": "https://tpachain.com/market/",
+    "currentEvidence": "https://tpachain.com/release-status-20270102.json"
   },
-  "asOf": "2026-12-26",
+  "asOf": "2027-01-02",
   "progress": {
-    "asOf": "2026-12-26",
+    "asOf": "2027-01-02",
     "scope": "Hosted testnet; not mainnet",
-    "votingValidatorsLastVerified": 2,
-    "sharedValidatorHost": true,
+    "votingValidatorsLastVerified": 4,
+    "sharedValidatorHost": false,
     "dedicatedNonVotingRpc": "synchronized; public HTTPS read-only gateway verified; raw ports and broadcast disabled",
     "localMonitoringSeconds": 30,
     "externalAlertDelivery": false,
     "withdrawalRehearsalChecks": 15,
     "depositVerifierChecks": 18,
-    "liveMarketQuotes": "verified indicative Kraken spot estimates; no execution",
+    "liveMarketQuotes": "CoinLore market scanner and ChangeNOW partner quotes; unfunded order tracking verified; funded completion pending",
     "productionGenesisFinal": false,
     "listingPackage": "technical pre-review, no application or acceptance",
     "evidence": "https://github.com/TPAChain/tpa-chain/blob/main/docs/listing-review-pack.md",
-    "publicTestnetRpc": "https://tpachain.com/rpc/testnet/"
+    "publicTestnetRpc": "https://tpachain.com/rpc/testnet/",
+    "validatorHostCount": 2,
+    "hostkeyMonitoringSeconds": 60,
+    "fourValidatorEvidence": "https://tpachain.com/testnet-four-validator-verification.json",
+    "r5bMigration": "Applied 82997; recovered and verified 2026-12-30"
   }
 }

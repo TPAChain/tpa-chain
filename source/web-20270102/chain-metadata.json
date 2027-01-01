@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "project": "TPA Chain",
+  "asset": {
+    "symbol": "TPA",
+    "type": "native-coin",
+    "contractAddress": null,
+    "baseDenom": "utpa",
+    "displayDenom": "TPA",
+    "decimals": 6,
+    "addressPrefix": "tpa"
+  },
+  "protocol": {
+    "sdk": "Historical SDK v0.50.14 baseline; live testnet release 0.53.9-tpa-r5b",
+    "consensus": "Live testnet linked CometBFT v0.38.27; RPC metadata 0.38.26",
+    "productionChainIdCandidate": "tpa-mainnet-1",
+    "mainnetLive": false,
+    "publicRpc": null,
+    "publicExplorer": null,
+    "genesisSha256": null,
+    "testnet": {
+      "chainId": "tpa-testnet-1",
+      "lastVerifiedStatus": "4 validators, height 125488; matching commit at 125487",
+      "lastVerifiedAtUtc": "2027-01-01T23:45:52.046355Z",
+      "validatorCount": null,
+      "genesisSha256": "1be1c7a80192bcd191c8854e93c9d86db20699a9628a479d52809d6ae0c5436a",
+      "genesisUrl": "https://tpachain.com/testnet-genesis.json",
+      "verificationUrl": "https://tpachain.com/testnet-verification.json",
+      "publicRpc": "https://tpachain.com/rpc/testnet/",
+      "publicP2p": false,
+      "publicExplorer": "https://tpachain.com/explorer/",
+      "independentValidatorOperatorsVerified": false,
+      "scope": "Hosted testnet; restricted HTTPS read-only API and dedicated RPC/selected REST reads; mainnet, raw node ports, gRPC and P2P not public",
+      "publicReadOnlyApi": "https://tpachain.com/api/testnet/status",
+      "networkStatusUrl": "https://tpachain.com/network/",
+      "validatorCountSource": "https://tpachain.com/api/testnet/status",
+      "lastVerifiedValidatorCount": 4,
+      "twoValidatorVerificationUrl": "https://tpachain.com/testnet-two-validator-verification.json",
+      "sameHost": false,
+      "additionalValidatorDeployments": "Validators 3 and 4 active on HOSTKEY Netherlands",
+      "readOnlyEndpoints": {
+        "status": "https://tpachain.com/api/testnet/status",
+        "block": "https://tpachain.com/api/testnet/block?height=HEIGHT",
+        "tx": "https://tpachain.com/api/testnet/tx?hash=HASH",
+        "account": "https://tpachain.com/api/testnet/account?address=ADDRESS",
+        "history": "https://tpachain.com/api/testnet/history?address=ADDRESS",
+        "staking": "https://tpachain.com/api/testnet/staking",
+        "delegations": "https://tpachain.com/api/testnet/delegations?address=ADDRESS"
+      },
+      "readOnlyRpcFallback": "Two local query backends on Contabo; four validator RPC status/commit observations across two hosts; raw ports private; query-backend failover remains same-host.",
+      "functionalVerificationUrl": "https://tpachain.com/testnet-functional-verification.json",
+      "openApiUrl": "https://tpachain.com/testnet-openapi.json",
+      "publicRpcStatusUrl": "https://tpachain.com/rpc/testnet/status",
+      "validatorHosts": [
+        "Contabo",
+        "HOSTKEY NL"
+      ],
+      "fourValidatorVerificationUrl": "https://tpachain.com/testnet-four-validator-verification.json"
+    },
+    "sdkUpstreamCommit": "f2e6295b662fdb27ea33da1296c29588ccdaab42",
+    "sdkTpaSourceCommit": "46165e2c4a161bb614f866a068c8df3b5ebca4a4",
+    "sdkModuleVersionLabel": "v0.50.8 replaced by pinned local source"
+  },
+  "economics": {
+    "status": "owner-approved-allocation-not-issued",
+    "initialSupplyTpa": "100000000",
+    "circulatingSupplyTpa": null,
+    "allocationsTpa": {
+      "community": "40000000",
+      "founder": "20000000",
+      "treasuryIncludingDevelopment": "20000000",
+      "validatorReserve": "15000000",
+      "liquidity": "5000000"
+    },
+    "founderVesting": {
+      "cliffCalendarMonths": 12,
+      "linearCalendarMonths": 36
+    },
+    "scheduledInflation": "0",
+    "immutableSupplyCap": false
+  },
+  "status": {
+    "localFourValidatorRehearsal": "passed",
+    "publicTrading": false,
+    "depositWithdrawal": false,
+    "independentAudit": false,
+    "hostedTestnetRehearsal": "pass",
+    "exchangePreReview": "prepared",
+    "dedicatedTestnetRpc": "synchronized; public HTTPS read-only gateway verified",
+    "localMonitoring": "active at verification snapshot"
+  },
+  "links": {
+    "website": "https://tpachain.com/",
+    "whitepaper": "https://tpachain.com/whitepaper.pdf",
+    "developerPortal": "https://tpachain.com/developers/",
+    "support": "support@trading-pro-analytic.com",
+    "network": "https://tpachain.com/network/",
+    "explorer": "https://tpachain.com/explorer/",
+    "sourceRepository": "https://github.com/TPAChain/tpa-chain",
+    "testnetDocumentationRelease": "https://github.com/TPAChain/tpa-chain/releases/tag/v0.1.0-testnet-docs",
+    "developmentProgress": "https://tpachain.com/launch/",
+    "listingPreReview": "https://github.com/TPAChain/tpa-chain/blob/main/docs/listing-review-pack.md",
+    "wallet": "https://tpachain.com/wallet/",
+    "market": "https://tpachain.com/market/",
+    "currentEvidence": "https://tpachain.com/release-status-20270102.json"
+  },
+  "asOf": "2027-01-02",
+  "progress": {
+    "asOf": "2027-01-02",
+    "scope": "Hosted testnet; not mainnet",
+    "votingValidatorsLastVerified": 4,
+    "sharedValidatorHost": false,
+    "dedicatedNonVotingRpc": "synchronized; public HTTPS read-only gateway verified; raw ports and broadcast disabled",
+    "localMonitoringSeconds": 30,
+    "externalAlertDelivery": false,
+    "withdrawalRehearsalChecks": 15,
+    "depositVerifierChecks": 18,
+    "liveMarketQuotes": "CoinLore market scanner and ChangeNOW partner quotes; unfunded order tracking verified; funded completion pending",
+    "productionGenesisFinal": false,
+    "listingPackage": "technical pre-review, no application or acceptance",
+    "evidence": "https://github.com/TPAChain/tpa-chain/blob/main/docs/listing-review-pack.md",
+    "publicTestnetRpc": "https://tpachain.com/rpc/testnet/",
+    "validatorHostCount": 2,
+    "hostkeyMonitoringSeconds": 60,
+    "fourValidatorEvidence": "https://tpachain.com/testnet-four-validator-verification.json",
+    "r5bMigration": "Applied 82997; recovered and verified 2026-12-30"
+  }
+}

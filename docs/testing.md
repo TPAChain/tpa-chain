@@ -20,4 +20,4 @@ Run `node scripts/smoke-api.cjs` against public read endpoints for current integ
 TPA Pay browser checks also passed exact transfer matching and rejection of incorrect amount or recipient, including responsive mobile layout. No payout or order credit was created.
 
 ## 2026-12-28 — R5B verification
-See [Internal production-readiness checklist and verification matrix](production-readiness-verification.md) for the observed live R2 state, deployed R4 wallet/RPC fixes, qualified security checks, staged R5B test evidence and explicit outstanding release gates. R5B is not deployed to live validators; independent audit, signed genesis and mainnet remain pending.
+See [internal verification matrix](production-readiness-verification.md), [live R5B migration and recovery](testnet-recovery-20261230.md) and [current application scope](application-status-20270102.md). R5B is live on testnet since the migration at block 82997 and verified recovery on 30 December. Independent audit, signed production genesis and native mainnet remain pending.

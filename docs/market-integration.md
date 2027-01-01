@@ -1,4 +1,6 @@
 # Spot quote and wallet integration
+
+**Current update (2 January 2027):** [Market scanner and partner crypto swap scope](application-status-20270102.md). Kraken indicative quote details below are historical; ChangeNOW order creation/tracking has subsequently been deployed and tested without funding. No funded completion or commission payout verified.
 Live Network, Explorer, wallet staking tab and developer portal checked on 2026-12-26. The standalone /staking/ path is not supported.
 The swap preview uses actual Kraken spot quotes for supported assets. Use internal asset identifiers rather than tickers:
 ```sh

@@ -1,0 +1,105 @@
+{
+  "schema": "tpa-chain-live-r5b-recovery-v1",
+  "date": "2026-12-30",
+  "status": "LIVE_TESTNET_RECOVERED_AND_MIGRATION_VERIFIED",
+  "network": "tpa-testnet-1",
+  "scope": "Internal operational verification; no independent audit; mainnet unchanged; no financial operations or new transaction broadcast.",
+  "incident": {
+    "observedAtUtc": "2026-12-30T02:25:57Z",
+    "firstFailedMigrationAtUtc": "2026-12-29T08:05:34Z",
+    "lastBlockBeforeRecovery": 82997,
+    "httpStatus": 503,
+    "reason": "Approved R5B executable installed but validator 1 and non-voting RPC prestart manifests retained old R2 SHA-256. P2P reconnection backoff delayed recovery.",
+    "remediation": "Validated approved candidate against local candidate, platform staging, installed and running binary, passed on-chain proposal and upgrade markers. Backed up and updated only three integrity manifests on Contabo; started blocked services and orderly restarted disconnected validators 2, 3 and 4. No reset, no key changes, no genesis edit.",
+    "postRecovery": "Both hosts persisted MIGRATION_VERIFIED with previous state backups. Completed one-time migration timers disabled; read-only monitoring tasks retested, success."
+  },
+  "proposal": {
+    "id": 1,
+    "status": "PROPOSAL_STATUS_PASSED",
+    "name": "v050-to-v053",
+    "appliedHeight": 82997
+  },
+  "build": {
+    "daemonVersion": "0.53.9-tpa-r5b",
+    "compiledCometBFTDependency": "v0.38.27",
+    "rpcVersionMetadata": "0.38.26",
+    "binarySHA256": "3d6d34d4a7c9e0149593449842dc994e44c1ef0f31980435fdca0f636450d66e",
+    "qualification": "RPC version metadata differs from compiled dependency; manual verification relied on exact approved binary hash for each process and release version/dependency output. SDK's reported metadata is v0.53.0, local release label 0.53.9-tpa-r5b."
+  },
+  "genesisSHA256": "1be1c7a80192bcd191c8854e93c9d86db20699a9628a479d52809d6ae0c5436a",
+  "anchor": {
+    "height": 63997,
+    "hash": "61D005A009D619508D6EA8C2079B766D857FA2003FCB4319C90DFDBCCF239A65",
+    "appHash": "2C9FD5FB9FC15D0C685E76BF038AC6C88AFAC24E3BB490CD2D2F0F124F448A41"
+  },
+  "postUpgradeBlock": {
+    "height": 83002,
+    "hash": "A2ED0DDA98FD2754F255616C67B969A052E7276AADDFCC7073079A66ABE2ED24",
+    "appHash": "F107912B1F33AEB6401D2A57E2212ABE5CC33FA6914E40C5E25F1D4BC134415E",
+    "commitSignatureCount": 4,
+    "votingPowerEach": 25750,
+    "totalVotingPower": 103000,
+    "allFiveNodesAgreed": true
+  },
+  "nodes": [
+    {
+      "name": "Validator 1",
+      "host": "Contabo",
+      "height": 83020,
+      "catchingUp": false,
+      "approvedRunningBinaryVerified": true,
+      "upgradeApplied": 82997
+    },
+    {
+      "name": "Validator 2",
+      "host": "Contabo",
+      "height": 83021,
+      "catchingUp": false,
+      "approvedRunningBinaryVerified": true,
+      "upgradeApplied": 82997
+    },
+    {
+      "name": "RPC full node (non-voting)",
+      "host": "Contabo",
+      "height": 83021,
+      "catchingUp": false,
+      "approvedRunningBinaryVerified": true,
+      "upgradeApplied": 82997
+    },
+    {
+      "name": "Validator 3",
+      "host": "HOSTKEY NL",
+      "height": 83022,
+      "catchingUp": false,
+      "approvedRunningBinaryVerified": true,
+      "upgradeApplied": 82997
+    },
+    {
+      "name": "Validator 4",
+      "host": "HOSTKEY NL",
+      "height": 83022,
+      "catchingUp": false,
+      "approvedRunningBinaryVerified": true,
+      "upgradeApplied": 82997
+    }
+  ],
+  "lastVerifiedPublicHeight": 83023,
+  "lastVerifiedAtUtc": "2026-12-30T02:34:46.641103Z",
+  "endpointChecks": {
+    "/rpc/testnet/status": 200,
+    "/api/testnet/status": 200,
+    "/explorer/": 200,
+    "/wallet/": 200
+  },
+  "supply": [
+    {
+      "denom": "utpa",
+      "amount": "1000000000000"
+    }
+  ],
+  "supplyPreserved": true,
+  "mainnetChanged": false,
+  "independentAudit": false,
+  "productionFinancialFunctionsActivated": false,
+  "remaining": "Two physical validator hosts; no independent operators confirmed. Final production genesis, custody, independent review and production integration remain pending. Future migration process must update integrity manifests transactionally and verify actual binary metadata before completion."
+}

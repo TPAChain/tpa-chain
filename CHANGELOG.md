@@ -1,4 +1,12 @@
 # Changelog
+
+## 2027-01-02 - application and documentation synchronization
+- R5B live migration at 82997 and recovery verified 30 Dec; four signatures and unchanged test supply.
+- Wallet Pro R4a released: own encrypted vault, create/restore/backup, lock, seven live EVM balances, external wallet connection and integrated swap address selection. Signing/broadcast fixtures only; no real funds moved.
+- Market scanner R1 live: CoinLore market data, daily charts, watchlist and local alerts.
+- ChangeNOW crypto order workflow live for validated pairs, unfunded order/status verified; actual completed swaps and commission payout not verified.
+- Whitepaper v0.6 and public progress/metadata synchronized. Native mainnet, final genesis, audit, legal review, fiat payout and card issuance pending.
+
 ## Hosted testnet candidate - 2026-12-24
 - Hosted two validators and verified both signing a matching block on one VPS.
 - Public read-only Explorer and API; live status with two-RPC cross-check and read fallback.
