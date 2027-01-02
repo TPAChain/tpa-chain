@@ -298,6 +298,131 @@ def valuation(network,token):
   V_CACHE[key]=(t,out)
  return out
 
+
+# Connected-wallet portfolio: read-only native balances and verified-address token catalogues.
+import concurrent.futures
+PORTFOLIO_POOL=concurrent.futures.ThreadPoolExecutor(max_workers=12)
+PORTFOLIO_SLOTS=threading.BoundedSemaphore(2)
+PORTFOLIO_TOKENS={
+ 'ethereum':{'USDT':('0xdac17f958d2ee523a2206206994597c13d831ec7',6),'USDC':('0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48',6)},
+ 'bsc':{'USDT':('0x55d398326f99059ff775485246999027b3197955',18),'USDC':('0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d',18)},
+ 'base':{'USDC':('0x833589fcd6edb6e08f4c7c32d4f71b54bda02913',6)},
+ 'polygon':{'USDC':('0x3c499c542cef5e3811e1192ce70d8cc03d5c3359',6)},
+ 'arbitrum':{'USDC':('0xaf88d065e77c8cc2239327c5edb3a432268e5831',6)},
+ 'optimism':{'USDC':('0x0b2c639c533813f4aa9d7837caf62653d097ff85',6)},
+ 'avalanche':{'USDC':('0xb97ef9ef8734c71904d8002f8b6bc66dd9c48a6e',6),'USDT':('0x9702230a8ea53601f5cd2dc00fdbc13d4df4a8c7',6)}
+}
+PORTFOLIO_NATIVE_SYMBOLS={'BTC','ETH','SOL','BNB','POL','AVAX','ETC','MON','SEI','HYPE','OKB','FLR','KAIA','XPL','CHZ','CELO','PLS'}
+def p_row(network, name, symbol, token, units, decimals, source):
+ return {'network':network,'networkName':name,'symbol':symbol,'token':token,'units':str(units),'decimals':decimals,'balanceSource':source}
+def p_evm(network,address):
+ chain,name,symbol,url=EVM_NETWORKS[network]; known=PORTFOLIO_TOKENS.get(network,{})
+ req=[{'jsonrpc':'2.0','id':1,'method':'eth_chainId','params':[]},{'jsonrpc':'2.0','id':2,'method':'eth_getBalance','params':[address,'latest']}]
+ for i,(s,(c,d)) in enumerate(known.items()):
+  req+= [{'jsonrpc':'2.0','id':3+2*i,'method':'eth_call','params':[{'to':c,'data':'0x313ce567'},'latest']},{'jsonrpc':'2.0','id':4+2*i,'method':'eth_call','params':[{'to':c,'data':'0x70a08231'+address[2:].rjust(64,'0')},'latest']}]
+ rows=[];failed=0
+ try:
+  j=request(url,req);need(isinstance(j,list));res={r['id']:r for r in j if isinstance(r,dict) and r.get('jsonrpc')=='2.0' and 'result' in r and 'error' not in r}
+  need(hexuint(res[1]['result'])==chain)
+  rows.append(p_row(network,name,symbol,'',hexuint(res[2]['result']),18,urllib.parse.urlsplit(url).hostname))
+  for i,(s,(c,d)) in enumerate(known.items()):
+   try:
+    need(hexuint(res[3+2*i]['result'])==d)
+    amount=hexuint(res[4+2*i]['result'])
+    if amount:rows.append(p_row(network,name,s,c,amount,d,urllib.parse.urlsplit(url).hostname))
+   except Exception:failed+=1
+  return {'network':network,'ok':True,'tokenFailures':failed,'rows':rows}
+ except Exception:return {'network':network,'ok':False,'tokenFailures':len(known),'rows':[]}
+def p_eth_index(address):
+ try:
+  j=request('https://api.ethplorer.io/getAddressInfo/'+address+'?apiKey=freekey');need(j['address'].lower()==address)
+  tokens=j.get('tokens',[]);need(isinstance(tokens,list));rows={};prices={};invalid=0
+  for r in tokens:
+   try:
+    ti=r['tokenInfo'];a=ti['address'].lower();need(re.fullmatch('0x[0-9a-f]{40}',a))
+    raw=str(r['rawBalance']);need(isinstance(raw,str) and re.fullmatch('[0-9]{1,78}',raw));amount=uint(int(raw));dec=int(ti['decimals']);uint(dec,255)
+    if not amount:continue
+    sym=ti.get('symbol','TOKEN');sym=sym if isinstance(sym,str) and re.fullmatch('[A-Za-z0-9._+ -]{1,24}',sym) else 'TOKEN'
+    rows[a]=p_row('ethereum','Ethereum',sym,a,amount,dec,'Ethplorer indexed ERC-20 holdings')
+    p=ti.get('price')
+    if isinstance(p,dict):
+     try:
+      rate=Decimal(str(p.get('rate')));ts=int(p.get('ts',0));vol=Decimal(str(p.get('volume24h',0)))
+      need(rate.is_finite() and rate>0 and vol.is_finite() and vol>0 and 0<=time.time()-ts<172800)
+      prices[a]=(str(rate),'Ethplorer indexed market price')
+     except Exception:pass
+   except Exception:invalid+=1
+  return rows,prices,True,invalid
+ except Exception:return {},{},False,0
+def p_price_tokens(network,rows):
+ if network not in GECKO_NETWORKS:return {}
+ addresses=[r['token'] for r in rows if r['token']]
+ if not addresses:return {}
+ with V_LOCK:
+  t=time.monotonic();V_TIMES[:]=[x for x in V_TIMES if t-x<60]
+  if len(V_TIMES)>=12:return {}
+  V_TIMES.append(t)
+ try:
+  j=request('https://api.geckoterminal.com/api/v2/simple/networks/'+GECKO_NETWORKS[network]+'/token_price/'+','.join(addresses[:30]))
+  out={}
+  for a,v in j['data']['attributes']['token_prices'].items():
+   try:
+    if a in addresses and isinstance(v,str):
+     p=Decimal(v);need(p.is_finite() and p>0);out[a]=(str(p),'GeckoTerminal DEX indicative price')
+   except Exception:pass
+  return out
+ except Exception:return {}
+def connected_portfolio(network,address):
+ address,_=lookup_validate(network,address,'')
+ if not PORTFOLIO_SLOTS.acquire(False):raise ValueError('Portfolio temporarily busy')
+ try:
+  try:
+   market=market_all();quotes={r['symbol']:r['last'] for r in market['items'] if r['symbol'] in PORTFOLIO_NATIVE_SYMBOLS}
+  except Exception:quotes={}
+  rows=[];failed=[];token_failures=0;index_ok=False;indexed_prices={};target=[]
+  if network in EVM_NETWORKS:
+   target=list(EVM_NETWORKS)
+   jobs={n:PORTFOLIO_POOL.submit(p_evm,n,address) for n in target}
+   index=PORTFOLIO_POOL.submit(p_eth_index,address)
+   for n,f in jobs.items():
+    t=f.result()
+    if not t['ok']:failed.append(n)
+    rows.extend(t['rows']);token_failures+=t['tokenFailures']
+   erows,indexed_prices,index_ok,invalid=index.result();token_failures+=invalid
+   known={(r['network'],r['token']) for r in rows}
+   rows.extend(r for a,r in erows.items() if ('ethereum',a) not in known)
+  else:
+   target=[network]
+   try:
+    r=lookup(network,address,'');rows.append(p_row(network,r['networkName'],r['symbol'],'',r['units'],r['decimals'],r['source']))
+   except Exception:failed.append(network)
+  # Per-network token quotes for configured contracts without indexed pricing.
+  price_jobs={}
+  for n in target:
+   remaining=[r for r in rows if r['network']==n and r['token'] and not (n=='ethereum' and r['token'] in indexed_prices)]
+   if n=='ethereum':
+    # Avoid querying an arbitrary spam-token catalogue; only known contract fallbacks.
+    known={v[0] for v in PORTFOLIO_TOKENS['ethereum'].values()}
+    remaining=[r for r in remaining if r['token'] in known]
+   if remaining:price_jobs[n]=PORTFOLIO_POOL.submit(p_price_tokens,n,remaining)
+  price_data={n:f.result() for n,f in price_jobs.items()}
+  total=Decimal(0);unpriced=0;valued=0;positive=0
+  for r in rows:
+   units=Decimal(r['units']);amount=units.scaleb(-r['decimals'])
+   r['usdValue']=None;r['priceSource']=None
+   if not units:continue
+   positive+=1
+   q=(indexed_prices.get(r['token']) if r['network']=='ethereum' else None) or price_data.get(r['network'],{}).get(r['token']) if r['token'] else (quotes.get(r['symbol']),'Kraken public USD spot') if r['symbol'] in quotes else None
+   if not q:unpriced+=1;continue
+   try:
+    v=amount*Decimal(q[0]);need(v.is_finite() and v>=0);r['usdValue']=str(v);r['priceSource']=q[1];total+=v;valued+=1
+   except Exception:unpriced+=1
+  rows.sort(key=lambda r:Decimal(r['usdValue'] or 0),reverse=True)
+  nonzero=[r for r in rows if Decimal(r['units'])>0]
+  # Limit display size, never silently exclude rows from the numeric subtotal.
+  return {'network':network,'address':address,'readOnly':True,'currency':'USD','totalUsd':str(total) if valued or (not positive and not failed and not token_failures) else None,'valuedAssets':valued,'positiveAssets':positive,'unpricedAssets':unpriced,'networksChecked':len(target)-len(failed),'networksRequested':len(target),'failedNetworks':failed,'tokenFailures':token_failures,'ethereumIndexed':index_ok,'catalogueLimited':network!='bitcoin','rows':nonzero[:150],'rowsTruncated':len(nonzero)>150,'observedAt':now()}
+ finally:PORTFOLIO_SLOTS.release()
+
 class Handler(http.server.BaseHTTPRequestHandler):
  def log_message(self,*a):pass
  def setup(self):super().setup();self.connection.settimeout(8)
@@ -310,7 +435,9 @@ class Handler(http.server.BaseHTTPRequestHandler):
    p=urllib.parse.urlsplit(self.path)
    if p.path!='/api/wallet-watch' or p.fragment:return self.reply(404,{'error':'Not found'})
    q=urllib.parse.parse_qs(p.query,strict_parsing=True,keep_blank_values=True,max_num_fields=4);need(all(len(v)==1 for v in q.values()))
-   if q=={'kind':['fx']}:kind='fx'
+   if set(q)=={'kind','network','address'} and q['kind']==['portfolio']:
+    kind='portfolio';network=q['network'][0];address,_=lookup_validate(network,q['address'][0],'')
+   elif q=={'kind':['fx']}:kind='fx'
    elif set(q)=={'kind','network','token'} and q['kind']==['valuation']:
     kind='valuation';network=q['network'][0];token=valuation_validate(network,q['token'][0])
    elif q=={'kind':['market-all']}:kind='market-all'
@@ -325,7 +452,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
    else:raise ValueError()
   except (ValueError,KeyError):return self.reply(400,{'error':'Invalid asset, public address or request parameters'})
   try:
-   result=fx_rates() if kind=='fx' else valuation(network,token) if kind=='valuation' else market_all() if kind=='market-all' else networks() if kind=='networks' else lookup(network,address,token) if kind=='lookup' else market() if kind=='market' else sol_blockhash() if kind=='sol-blockhash' else (balance(asset,address) if kind=='balance' else history(asset,address))
+   result=connected_portfolio(network,address) if kind=='portfolio' else fx_rates() if kind=='fx' else valuation(network,token) if kind=='valuation' else market_all() if kind=='market-all' else networks() if kind=='networks' else lookup(network,address,token) if kind=='lookup' else market() if kind=='market' else sol_blockhash() if kind=='sol-blockhash' else (balance(asset,address) if kind=='balance' else history(asset,address))
   except Exception:return self.reply(503,{'error':'Live data unavailable. No estimated or zero balance substituted.'})
   return self.reply(200,result)
  def do_POST(self):return self.reply(405,{'error':'Read-only service'})
