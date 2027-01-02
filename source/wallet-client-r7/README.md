@@ -1,0 +1,2 @@
+# Wallet client R7
+Browser vault sources corresponding to the deployed R7 bundle in ../web-20270102/wallet/vault. Dependencies pinned in the wallet build: ethers 6.18.0, @scure/btc-signer 2.4.1, @scure/bip32 2.4.0, micro-key-producer 0.11.0, @solana/kit 8.7.0, @solana-program/system 0.16.0, @cosmjs/amino 0.39.0, @cosmjs/proto-signing 0.39.0 and esbuild 0.28.2. No keys or customer data. Build with esbuild (bundle, browser, minify).
