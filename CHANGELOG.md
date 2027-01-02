@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027-01-02 - public documentation and legal transparency (R19)
+- Added public verification summary and dedicated documentation page; distinguished live reads, internal tests and remaining release gates.
+- Updated privacy and risk notices for external wallet, blockchain and partner processing, including current individual operator contact, outstanding legal details and user rights.
+- Harmonized cards and typography across public applications; no transaction logic or release status changed.
+
 ## 2027-01-02 - current wallet, roadmap and whitepaper v0.7
 - Wallet Pro has an encrypted local self-custody vault, connected-account discovery on 24 EVM networks plus BTC/SOL, fiat portfolio values, native BTC/SOL and selected EVM signing paths. Token discovery is provider-dependent and broader signing remains pending. No funded transfer was independently verified.
 - ChangeNOW live quotes, validated supported-pair orders, memo/tag and tracking; catalog observed at 503 tickers, 601 asset-network entries and 62 networks. Authenticated owner-only history and 15-minute reconciliation are active; provider-reported finished-order commissions are tracked separately from credited profit and payouts. No funded completion or payout verified.

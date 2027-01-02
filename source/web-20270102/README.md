@@ -23,3 +23,7 @@ Wallet Pro has an encrypted local self-custody vault, connected-account discover
 ChangeNOW live quotes, validated supported-pair orders, memo/tag and tracking; catalog observed at 503 tickers, 601 asset-network entries and 62 networks. Authenticated owner-only history and 15-minute reconciliation are active; provider-reported finished-order commissions are tracked separately from credited profit and payouts. No funded completion or payout verified.
 
 Current native TPA mainnet and TPA Pay launch gates are unchanged.
+
+## R19 public documentation and presentation
+
+Public documentation, privacy and risk disclosures expanded. Shared CSS refines cards, typography and responsive spacing; no transaction logic, key handling or release gate changed.
