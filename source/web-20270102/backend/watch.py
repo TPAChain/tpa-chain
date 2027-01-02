@@ -315,7 +315,66 @@ PORTFOLIO_TOKENS={
 PORTFOLIO_NATIVE_SYMBOLS={'BTC','ETH','SOL','BNB','POL','AVAX','ETC','MON','SEI','HYPE','OKB','FLR','KAIA','XPL','CHZ','CELO','PLS'}
 def p_row(network, name, symbol, token, units, decimals, source):
  return {'network':network,'networkName':name,'symbol':symbol,'token':token,'units':str(units),'decimals':decimals,'balanceSource':source}
-def p_evm(network,address):
+CN_NET={'eth':'ethereum','btc':'bitcoin','sol':'solana','matic':'polygon','arb':'arbitrum','op':'optimism','avaxc':'avalanche','avax':'avalanche'}
+CN_LOCK=threading.Lock()
+CN_CACHE=None
+CN_AT=0
+def portfolio_catalog():
+ global CN_CACHE,CN_AT
+ with CN_LOCK:
+  if CN_CACHE is not None and time.monotonic()-CN_AT<300:return CN_CACHE
+  j=request('http://127.0.0.1:3229/api/changenow/assets');need(j.get('source')=='ChangeNOW' and isinstance(j.get('assets'),list))
+  out={}
+  for a in j['assets']:
+   n=CN_NET.get(a.get('network'),a.get('network'));c=a.get('tokenContract');t=a.get('ticker')
+   if not isinstance(t,str) or not re.fullmatch('[a-z0-9._-]{1,32}',t) or not isinstance(c,str):continue
+   if n in EVM_NETWORKS and re.fullmatch('0x[0-9a-fA-F]{40}',c):c=c.lower()
+   elif n=='solana' and 32<=len(c)<=44 and all(ch in B58 for ch in c) and len(b58(c))==32:pass
+   else:continue
+   out.setdefault(n,{})[c]=t.upper()
+  CN_CACHE=out;CN_AT=time.monotonic();return out
+def p_evm_extra(network,address,known,contracts):
+ chain,name,symbol,url=EVM_NETWORKS[network];rows=[];failed=0
+ items=[(c,t) for c,t in contracts.items() if c not in known]
+ for offset in range(0,len(items),40):
+  chunk=items[offset:offset+40]
+  try:
+   req=[{'jsonrpc':'2.0','id':1,'method':'eth_chainId','params':[]}]
+   for i,(c,t) in enumerate(chunk):req.append({'jsonrpc':'2.0','id':i+2,'method':'eth_call','params':[{'to':c,'data':'0x70a08231'+address[2:].rjust(64,'0')},'latest']})
+   j=request(url,req);need(isinstance(j,list));res={r['id']:r['result'] for r in j if isinstance(r,dict) and r.get('jsonrpc')=='2.0' and 'result' in r and 'error' not in r};need(hexuint(res[1])==chain)
+   positive=[]
+   for i,(c,t) in enumerate(chunk):
+    try:
+     amount=hexuint(res[i+2])
+     if amount:positive.append((c,t,amount))
+    except Exception:failed+=1
+   if not positive:continue
+   req=[{'jsonrpc':'2.0','id':1,'method':'eth_chainId','params':[]}]+[{'jsonrpc':'2.0','id':i+2,'method':'eth_call','params':[{'to':c,'data':'0x313ce567'},'latest']} for i,(c,t,q) in enumerate(positive)]
+   j=request(url,req);need(isinstance(j,list));res={r['id']:r['result'] for r in j if isinstance(r,dict) and r.get('jsonrpc')=='2.0' and 'result' in r and 'error' not in r};need(hexuint(res[1])==chain)
+   for i,(c,t,q) in enumerate(positive):
+    try:rows.append(p_row(network,name,t,c,q,uint(hexuint(res[i+2]),255),urllib.parse.urlsplit(url).hostname))
+    except Exception:failed+=1
+  except Exception:failed+=len(chunk)
+ return rows,failed
+def p_spl(address,contracts):
+ rows=[];fail=0;amounts={};seen=set()
+ for program in sorted(TOKEN_PROGRAMS):
+  try:
+   j=lookup_rpc('solana','getTokenAccountsByOwner',[address,{'programId':program},{'encoding':'jsonParsed','commitment':'finalized'}]);need(isinstance(j['value'],list))
+   for a in j['value']:
+    try:
+     k=a['pubkey'];need(k not in seen);seen.add(k)
+     obj=a['account'];need(obj['owner']==program and obj['data']['parsed']['type']=='account')
+     info=obj['data']['parsed']['info'];need(info['owner']==address);mint=info['mint'];need(32<=len(mint)<=44 and len(b58(mint))==32)
+     ta=info['tokenAmount'];dec=uint(ta['decimals'],255);need(re.fullmatch('[0-9]{1,20}',ta['amount']))
+     q=uint(int(ta['amount']),2**64-1)
+     if not q:continue
+     old=amounts.get(mint,(0,dec));need(old[1]==dec);amounts[mint]=(old[0]+q,dec)
+    except Exception:fail+=1
+  except Exception:fail+=1
+ for mint,(q,d) in amounts.items():rows.append(p_row('solana','Solana',contracts.get(mint,'SPL token'),mint,q,d,'Solana finalized token accounts'))
+ return rows,fail
+def p_evm(network,address,contracts=None):
  chain,name,symbol,url=EVM_NETWORKS[network]; known=PORTFOLIO_TOKENS.get(network,{})
  req=[{'jsonrpc':'2.0','id':1,'method':'eth_chainId','params':[]},{'jsonrpc':'2.0','id':2,'method':'eth_getBalance','params':[address,'latest']}]
  for i,(s,(c,d)) in enumerate(known.items()):
@@ -331,6 +390,8 @@ def p_evm(network,address):
     amount=hexuint(res[4+2*i]['result'])
     if amount:rows.append(p_row(network,name,s,c,amount,d,urllib.parse.urlsplit(url).hostname))
    except Exception:failed+=1
+  if contracts:
+   extra,bad=p_evm_extra(network,address,{c for c,d in known.values()},contracts);rows.extend(extra);failed+=bad
   return {'network':network,'ok':True,'tokenFailures':failed,'rows':rows}
  except Exception:return {'network':network,'ok':False,'tokenFailures':len(known),'rows':[]}
 def p_eth_index(address):
@@ -380,9 +441,11 @@ def connected_portfolio(network,address):
    market=market_all();quotes={r['symbol']:r['last'] for r in market['items'] if r['symbol'] in PORTFOLIO_NATIVE_SYMBOLS}
   except Exception:quotes={}
   rows=[];failed=[];token_failures=0;index_ok=False;indexed_prices={};target=[]
+  try:catalog=portfolio_catalog();catalog_ok=True
+  except Exception:catalog={};catalog_ok=False
   if network in EVM_NETWORKS:
    target=list(EVM_NETWORKS)
-   jobs={n:PORTFOLIO_POOL.submit(p_evm,n,address) for n in target}
+   jobs={n:PORTFOLIO_POOL.submit(p_evm,n,address,catalog.get(n,{})) for n in target}
    index=PORTFOLIO_POOL.submit(p_eth_index,address)
    for n,f in jobs.items():
     t=f.result()
@@ -396,6 +459,8 @@ def connected_portfolio(network,address):
    try:
     r=lookup(network,address,'');rows.append(p_row(network,r['networkName'],r['symbol'],'',r['units'],r['decimals'],r['source']))
    except Exception:failed.append(network)
+   if network=='solana' and network not in failed:
+    spl,bad=p_spl(address,catalog.get('solana',{}));rows.extend(spl);token_failures+=bad
   # Per-network token quotes for configured contracts without indexed pricing.
   price_jobs={}
   for n in target:
@@ -419,8 +484,9 @@ def connected_portfolio(network,address):
    except Exception:unpriced+=1
   rows.sort(key=lambda r:Decimal(r['usdValue'] or 0),reverse=True)
   nonzero=[r for r in rows if Decimal(r['units'])>0]
+  exchange_rows=[r for r in nonzero if not r['token'] or r['token'] in catalog.get(r['network'],{})]
   # Limit display size, never silently exclude rows from the numeric subtotal.
-  return {'network':network,'address':address,'readOnly':True,'currency':'USD','totalUsd':str(total) if valued or (not positive and not failed and not token_failures) else None,'valuedAssets':valued,'positiveAssets':positive,'unpricedAssets':unpriced,'networksChecked':len(target)-len(failed),'networksRequested':len(target),'failedNetworks':failed,'tokenFailures':token_failures,'ethereumIndexed':index_ok,'catalogueLimited':network!='bitcoin','rows':nonzero[:150],'rowsTruncated':len(nonzero)>150,'observedAt':now()}
+  return {'network':network,'address':address,'readOnly':True,'currency':'USD','totalUsd':str(total) if valued or (not positive and not failed and not token_failures) else None,'valuedAssets':valued,'positiveAssets':positive,'unpricedAssets':unpriced,'networksChecked':len(target)-len(failed),'networksRequested':len(target),'failedNetworks':failed,'tokenFailures':token_failures,'ethereumIndexed':index_ok,'catalogueLimited':network!='bitcoin','exchangeCatalogScanned':catalog_ok,'discoveryScope':'native balances, exchange-listed EVM tokens, indexed Ethereum tokens and Solana token accounts','rows':nonzero[:150],'exchangeRows':exchange_rows,'rowsTruncated':len(nonzero)>150,'observedAt':now()}
  finally:PORTFOLIO_SLOTS.release()
 
 class Handler(http.server.BaseHTTPRequestHandler):

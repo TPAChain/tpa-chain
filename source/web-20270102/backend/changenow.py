@@ -36,7 +36,7 @@ def assets():
    if not token(t) or not token(n):continue
    if not isinstance(a.get('name'),str):continue
    if not (a.get('buy') is True or a.get('sell') is True):continue
-   out[(t,n)]={'ticker':t,'network':n,'name':a['name'][:100],'buy':a.get('buy') is True,'sell':a.get('sell') is True,'extraIdSupported':a.get('isExtraIdSupported') is True,'legacyTicker':a.get('legacyTicker') if token(a.get('legacyTicker')) else t,'direct':True}
+   out[(t,n)]={'ticker':t,'network':n,'name':a['name'][:100],'buy':a.get('buy') is True,'sell':a.get('sell') is True,'extraIdSupported':a.get('isExtraIdSupported') is True,'legacyTicker':a.get('legacyTicker') if token(a.get('legacyTicker')) else t,'direct':True,'tokenContract':a.get('tokenContract') if isinstance(a.get('tokenContract'),str) and len(a['tokenContract'])<=256 else None}
   if not out:raise ValueError('catalog empty')
   cached=out;cached_until=time.monotonic()+60;return out
 
