@@ -133,6 +133,106 @@ def sol_blockhash():
  h=val['blockhash'];need(isinstance(h,str) and len(b58(h))==32)
  height=uint(val['lastValidBlockHeight'],2**64-1)
  return {'network':'solana','blockhash':h,'lastValidBlockHeight':str(height),'readOnly':True}
+
+# Public market catalogue and arbitrary token balance lookup. No transaction methods.
+EVM_NETWORKS = {
+ 'ethereum':(1,'Ethereum','ETH',ETH),
+ 'bsc':(56,'BNB Smart Chain','BNB','https://bsc-rpc.publicnode.com'),
+ 'polygon':(137,'Polygon','POL','https://polygon-bor-rpc.publicnode.com'),
+ 'arbitrum':(42161,'Arbitrum One','ETH','https://arbitrum-one-rpc.publicnode.com'),
+ 'optimism':(10,'Optimism','ETH','https://optimism-rpc.publicnode.com'),
+ 'base':(8453,'Base','ETH','https://base-rpc.publicnode.com'),
+ 'avalanche':(43114,'Avalanche C-Chain','AVAX','https://avalanche-c-chain-rpc.publicnode.com'),
+}
+EVM_NETWORKS.update({'lna': (59144, 'Linea', 'ETH', 'https://linea-rpc.publicnode.com'), 'uni': (130, 'Unichain', 'ETH', 'https://unichain-rpc.publicnode.com'), 'mon': (143, 'Monad', 'MON', 'https://rpc.monad.xyz'), 'seievm': (1329, 'Sei', 'SEI', 'https://sei-evm-rpc.publicnode.com'), 'hyperevm': (999, 'HyperEVM', 'HYPE', 'https://rpc.hyperliquid.xyz/evm'), 'okb': (196, 'X Layer', 'OKB', 'https://rpc.xlayer.tech'), 'etc': (61, 'Ethereum Classic', 'ETC', 'https://etc.etcdesktop.com'), 'flr': (14, 'Flare', 'FLR', 'https://flare-api.flare.network/ext/C/rpc'), 'kaia': (8217, 'Kaia', 'KAIA', 'https://public-en.node.kaia.io'), 'xpl': (9745, 'Plasma', 'XPL', 'https://rpc.plasma.to'), 'sonic': (146, 'Sonic', 'S', 'https://sonic-rpc.publicnode.com'), 'chz': (88888, 'Chiliz', 'CHZ', 'https://rpc.chiliz.com'), 'celo': (42220, 'Celo', 'CELO', 'https://forno.celo.org'), 'pulse': (369, 'PulseChain', 'PLS', 'https://pulsechain-rpc.publicnode.com'), 'megaeth': (4326, 'MegaETH', 'ETH', 'https://mainnet.megaeth.com/rpc'), 'hood': (4663, 'Robinhood Chain', 'ETH', 'https://robinhood-rpc.publicnode.com'), 'zksync': (324, 'zkSync Era', 'ETH', 'https://mainnet.era.zksync.io')})
+SOL_LOOKUP=SOL
+TOKEN_PROGRAMS={'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA','TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb'}
+M_LOCK=threading.Lock()
+M_CACHE=None
+M_AT=0
+PAIR_CACHE=None
+PAIR_AT=0
+def positive_number(v,zero=False):
+ need(isinstance(v,str) and re.fullmatch(r'[0-9]{1,24}(?:\.[0-9]{1,24})?',v))
+ n=Decimal(v);need(n>=0 if zero else n>0);return n
+def market_all():
+ global M_CACHE,M_AT,PAIR_CACHE,PAIR_AT
+ with M_LOCK:
+  t=time.monotonic()
+  if M_CACHE is not None and t-M_AT<35:return M_CACHE
+  if PAIR_CACHE is None or t-PAIR_AT>3600:
+   p=request('https://api.kraken.com/0/public/AssetPairs');need(p['error']==[]);PAIR_CACHE=p['result'];PAIR_AT=t
+  j=request('https://api.kraken.com/0/public/Ticker');need(j['error']==[]);rows=[]
+  for k,p in PAIR_CACHE.items():
+   try:
+    ws=p['wsname'];need(p['status']=='online' and ws.endswith('/USD'))
+    s=ws.split('/')[0];s='BTC' if s=='XBT' else s
+    need(re.fullmatch('[A-Z0-9.]{1,20}',s) and s not in {'EUR','GBP','CAD','AUD','CHF','JPY','USD'})
+    r=j['result'][k];last=positive_number(r['c'][0]);bid=positive_number(r['b'][0]);ask=positive_number(r['a'][0])
+    vol=positive_number(r['v'][1],True);vwap=positive_number(r['p'][1],True);op=positive_number(r['o'])
+    rows.append({'id':k,'symbol':s,'last':str(last),'bid':str(bid),'ask':str(ask),'volumeUsd':str(vol*vwap),'todayChange':str((last/op-1)*100),'high':str(positive_number(r['h'][1])),'low':str(positive_number(r['l'][1]))})
+   except (ValueError,KeyError,TypeError,IndexError,InvalidOperation,ZeroDivisionError):continue
+  need(len(rows)>5);rows.sort(key=lambda x:Decimal(x['volumeUsd']),reverse=True)
+  M_CACHE={'currency':'USD','items':rows,'count':len(rows),'source':'Kraken public spot markets','observedAt':now(),'readOnly':True};M_AT=t
+  return M_CACHE
+def lookup_rpc(network,method,params):
+ if network=='solana':
+  url=SOL_LOOKUP;need(method in ('getGenesisHash','getBalance','getAccountInfo','getTokenAccountsByOwner'))
+ else:
+  url=EVM_NETWORKS[network][3];need(method in ('eth_chainId','eth_blockNumber','eth_getBalance','eth_getCode','eth_call'))
+ j=request(url,{'jsonrpc':'2.0','id':1,'method':method,'params':params})
+ need(isinstance(j,dict) and j.get('id')==1 and j.get('jsonrpc')=='2.0' and 'result' in j and 'error' not in j);return j['result']
+def networks():
+ return {'items':[{'id':'bitcoin','name':'Bitcoin','symbol':'BTC','tokens':False},{'id':'solana','name':'Solana','symbol':'SOL','tokens':True}]+[{'id':k,'name':v[1],'symbol':v[2],'tokens':True,'chainId':v[0]} for k,v in EVM_NETWORKS.items()]}
+def lookup_validate(network,address,token):
+ if network=='bitcoin':
+  need(not token and btc_valid(address));return address.lower() if address.lower().startswith('bc1') else address,''
+ if network=='solana':
+  need(32<=len(address)<=44 and len(b58(address))==32)
+  need(not token or (32<=len(token)<=44 and len(b58(token))==32));return address,token
+ need(network in EVM_NETWORKS and re.fullmatch('0x[0-9a-fA-F]{40}',address) and (not token or re.fullmatch('0x[0-9a-fA-F]{40}',token)))
+ return address.lower(),token.lower()
+def lookup(network,address,token=''):
+ address,token=lookup_validate(network,address,token)
+ if network=='bitcoin':
+  return {**balance('BTC',address),'token':'','symbol':'BTC','networkName':'Bitcoin'}
+ extra={}
+ if network=='solana':
+  need(lookup_rpc(network,'getGenesisHash',[])=='5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d')
+  if not token:
+   j=lookup_rpc(network,'getBalance',[address,{'commitment':'finalized'}]);amount=uint(j['value'],2**64-1);dec=9;symbol='SOL'
+  else:
+   m=lookup_rpc(network,'getAccountInfo',[token,{'encoding':'jsonParsed','commitment':'finalized'}]);mint=m['value'];need(mint and mint['owner'] in TOKEN_PROGRAMS and mint['data']['parsed']['type']=='mint')
+   dec=uint(mint['data']['parsed']['info']['decimals'],255)
+   j=lookup_rpc(network,'getTokenAccountsByOwner',[address,{'mint':token},{'encoding':'jsonParsed','commitment':'finalized','minContextSlot':uint(m['context']['slot'])}]);need(isinstance(j['value'],list));amount=0;seen=set()
+   for a in j['value']:
+    key=a['pubkey'];need(key not in seen);seen.add(key)
+    obj=a['account'];need(obj['owner']==mint['owner'] and obj['data']['parsed']['type']=='account')
+    info=obj['data']['parsed']['info'];need(info['mint']==token and info['owner']==address);ta=info['tokenAmount'];need(ta['decimals']==dec and re.fullmatch('[0-9]{1,20}',ta['amount']));amount+=uint(int(ta['amount']),2**64-1)
+   symbol='SPL token'
+   if token=='So11111111111111111111111111111111111111112':symbol='WSOL'
+  extra={'slot':uint(j['context']['slot'])};source='Solana public mainnet RPC';status='finalized slot';name='Solana'
+ else:
+  chain,name,symbol,url=EVM_NETWORKS[network]
+  need(hexuint(lookup_rpc(network,'eth_chainId',[]))==chain)
+  block=lookup_rpc(network,'eth_blockNumber',[]);extra={'block':hexuint(block)};dec=18
+  if token:
+   code=lookup_rpc(network,'eth_getCode',[token,block]);need(isinstance(code,str) and re.fullmatch('0x(?:[0-9a-fA-F]{2})+',code))
+   def call(data):return lookup_rpc(network,'eth_call',[{'to':token,'data':data},block])
+   dec=uint(hexuint(call('0x313ce567')),255)
+   amount=hexuint(call('0x70a08231'+address[2:].rjust(64,'0')))
+   symbol='ERC-20 token'
+   try:
+    raw=call('0x95d89b41');need(isinstance(raw,str) and len(raw)<=1026 and re.fullmatch('0x[0-9a-fA-F]+',raw));b=bytes.fromhex(raw[2:])
+    if len(b)==32:s=b.rstrip(b'\0').decode('ascii')
+    else:
+     need(len(b)>=64 and int.from_bytes(b[:32],'big')==32);n=int.from_bytes(b[32:64],'big');need(0<n<=24 and len(b)>=64+n);s=b[64:64+n].decode('ascii')
+    if re.fullmatch('[A-Za-z0-9._+-]{1,24}',s):symbol=s
+   except Exception:pass
+  else:amount=hexuint(lookup_rpc(network,'eth_getBalance',[address,block]))
+  source=urllib.parse.urlsplit(url).hostname;status='latest observed block (not final)'
+ return {'network':network,'networkName':name,'address':address,'token':token,'symbol':symbol,'units':str(amount),'decimals':dec,'source':source,'status':status,'observedAt':now(),'readOnly':True,**extra}
+
 class Handler(http.server.BaseHTTPRequestHandler):
  def log_message(self,*a):pass
  def setup(self):super().setup();self.connection.settimeout(8)
@@ -144,8 +244,12 @@ class Handler(http.server.BaseHTTPRequestHandler):
   try:
    p=urllib.parse.urlsplit(self.path)
    if p.path!='/api/wallet-watch' or p.fragment:return self.reply(404,{'error':'Not found'})
-   q=urllib.parse.parse_qs(p.query,strict_parsing=True,max_num_fields=3);need(all(len(v)==1 for v in q.values()))
-   if q=={'kind':['market']}:kind='market'
+   q=urllib.parse.parse_qs(p.query,strict_parsing=True,keep_blank_values=True,max_num_fields=4);need(all(len(v)==1 for v in q.values()))
+   if q=={'kind':['market-all']}:kind='market-all'
+   elif q=={'kind':['networks']}:kind='networks'
+   elif set(q)=={'kind','network','address','token'} and q['kind']==['lookup']:
+    kind='lookup';network=q['network'][0];address,token=lookup_validate(network,q['address'][0],q['token'][0])
+   elif q=={'kind':['market']}:kind='market'
    elif q=={'kind':['sol-blockhash']}:kind='sol-blockhash'
    elif set(q)=={'kind','asset','address'} and q['kind'][0] in ('balance','history'):
     kind=q['kind'][0];asset=q['asset'][0];address=validate(asset,q['address'][0])
@@ -153,7 +257,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
    else:raise ValueError()
   except (ValueError,KeyError):return self.reply(400,{'error':'Invalid asset, public address or request parameters'})
   try:
-   result=market() if kind=='market' else sol_blockhash() if kind=='sol-blockhash' else (balance(asset,address) if kind=='balance' else history(asset,address))
+   result=market_all() if kind=='market-all' else networks() if kind=='networks' else lookup(network,address,token) if kind=='lookup' else market() if kind=='market' else sol_blockhash() if kind=='sol-blockhash' else (balance(asset,address) if kind=='balance' else history(asset,address))
   except Exception:return self.reply(503,{'error':'Live data unavailable. No estimated or zero balance substituted.'})
   return self.reply(200,result)
  def do_POST(self):return self.reply(405,{'error':'Read-only service'})
