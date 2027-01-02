@@ -1,0 +1,25 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+<ns0:g clip-path="url(#clip0_11309_20213)">
+<ns0:circle cx="10" cy="10" r="10" fill="#090015" />
+<ns0:path fill-rule="evenodd" clip-rule="evenodd" d="M3.64215 13.5613C3.64215 13.5613 3.12864 11.7906 3.94368 10.9755C4.57415 10.345 5.5977 10.3452 6.22798 10.9755C6.85826 11.6058 6.85845 12.6293 6.22798 13.2598C5.41294 14.0749 3.64215 13.5613 3.64215 13.5613Z" fill="url(#paint0_linear_11309_20213)" />
+<ns0:path fill-rule="evenodd" clip-rule="evenodd" d="M6.17087 8.38305C5.59491 7.38547 6.54892 5.80768 6.54892 5.80768C6.54892 5.80768 8.39255 5.77022 8.96852 6.76781L11.5952 11.3173C12.0412 12.0898 11.776 13.0781 11.0039 13.5239C10.2318 13.9696 9.24357 13.705 8.79753 12.9325L6.17087 8.38305Z" fill="url(#paint1_linear_11309_20213)" />
+<ns0:path fill-rule="evenodd" clip-rule="evenodd" d="M11.2802 8.38305C10.7042 7.38547 11.6582 5.80768 11.6582 5.80768C11.6582 5.80768 13.5018 5.77022 14.0778 6.76781L16.7045 11.3173C17.1505 12.0898 16.8853 13.0781 16.1132 13.5239C15.3411 13.9696 14.3529 13.705 13.9068 12.9325L11.2802 8.38305Z" fill="url(#paint2_linear_11309_20213)" />
+</ns0:g>
+<ns0:defs>
+<ns0:linearGradient id="paint0_linear_11309_20213" x1="6.22798" y1="10.9755" x2="3.64239" y2="13.5611" gradientUnits="userSpaceOnUse">
+<ns0:stop stop-color="#6F17BA" />
+<ns0:stop offset="1" stop-color="#B038FA" />
+</ns0:linearGradient>
+<ns0:linearGradient id="paint1_linear_11309_20213" x1="11.0039" y1="13.5239" x2="6.54902" y2="5.80787" gradientUnits="userSpaceOnUse">
+<ns0:stop stop-color="#C41BAF" />
+<ns0:stop offset="1" stop-color="#F52586" />
+</ns0:linearGradient>
+<ns0:linearGradient id="paint2_linear_11309_20213" x1="16.1132" y1="13.5239" x2="11.6583" y2="5.80787" gradientUnits="userSpaceOnUse">
+<ns0:stop stop-color="#3054B6" />
+<ns0:stop offset="1" stop-color="#00A4FC" />
+</ns0:linearGradient>
+<ns0:clipPath id="clip0_11309_20213">
+<ns0:rect width="20" height="20" fill="white" />
+</ns0:clipPath>
+</ns0:defs>
+</ns0:svg>

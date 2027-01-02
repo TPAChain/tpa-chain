@@ -1,0 +1,15 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+<ns0:circle cx="10" cy="10" r="10" fill="#F4F8F7" />
+<ns0:g clip-path="url(#clip0_11955_271986)">
+<ns0:path d="M15.1706 8.24985C14.3626 8.24985 12.983 9.36836 12.4626 9.81673C12.4116 9.86072 12.3346 9.86072 12.2839 9.81612C11.4665 9.09621 8.39874 6.5 6.65812 6.5C4.63782 6.5 3 8.06689 3 10C3 11.9331 4.63782 13.5 6.65843 13.5C8.39874 13.5 11.4669 10.9038 12.2842 10.1836C12.3346 10.139 12.4119 10.139 12.463 10.183C12.9833 10.631 14.3629 11.7499 15.1709 11.7499C16.1811 11.7499 17 10.9664 17 10C17 9.03359 16.1808 8.24985 15.1706 8.24985Z" fill="url(#paint0_radial_11955_271986)" />
+</ns0:g>
+<ns0:defs>
+<ns0:radialGradient id="paint0_radial_11955_271986" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(11.5 10) rotate(95.1944) scale(5.52268 5.94037)">
+<ns0:stop offset="0.355778" stop-color="#FFCF87" />
+<ns0:stop offset="1" stop-color="#047579" />
+</ns0:radialGradient>
+<ns0:clipPath id="clip0_11955_271986">
+<ns0:rect width="14" height="7" fill="white" transform="translate(3 6.5)" />
+</ns0:clipPath>
+</ns0:defs>
+</ns0:svg>

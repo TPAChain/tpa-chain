@@ -1,0 +1,7 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+<ns0:circle cx="10" cy="10" r="10" fill="#713FFE" />
+<ns0:path fill-rule="evenodd" clip-rule="evenodd" d="M13.9062 6.40625L11.25 3.75L5.9375 9.0625L11.25 14.375L13.9062 11.7188L12.1875 10L11.25 9.0625L13.9062 6.40625Z" fill="white" />
+<ns0:path d="M11.25 14.375L5.9375 9.0625V10.7812L11.25 15.9375V14.375Z" fill="#CAB3FF" />
+<ns0:path d="M13.9062 11.7188L11.25 14.375V15.9375L13.9062 13.4375V11.7188Z" fill="#AB87FF" />
+<ns0:path d="M13.9062 6.40625L11.25 9.0625L12.1875 10L13.9062 8.4375V6.40625Z" fill="#AB87FF" />
+</ns0:svg>

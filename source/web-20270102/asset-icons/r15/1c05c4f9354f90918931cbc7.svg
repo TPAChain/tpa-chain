@@ -1,0 +1,20 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+<ns0:g clip-path="url(#clip0_11608_74737)">
+<ns0:circle cx="10" cy="10" r="10" fill="#CA4227" />
+<ns0:rect x="12.7459" y="6.14752" width="5.4918" height="1.14754" transform="rotate(-180 12.7459 6.14752)" fill="white" />
+<ns0:rect x="12.7459" y="15" width="5.4918" height="1.14754" transform="rotate(-180 12.7459 15)" fill="white" />
+<ns0:rect x="6.14752" y="7.25409" width="5.4918" height="1.14754" transform="rotate(90 6.14752 7.25409)" fill="white" />
+<ns0:rect x="15" y="7.25409" width="5.4918" height="1.14754" transform="rotate(90 15 7.25409)" fill="white" />
+<ns0:rect x="8.36066" y="10.5328" width="1.10656" height="1.10656" fill="white" />
+<ns0:rect x="8.36066" y="8.36066" width="1.10656" height="1.10656" fill="white" />
+<ns0:rect x="9.46722" y="11.6393" width="1.10656" height="1.10656" fill="white" />
+<ns0:rect x="9.46722" y="7.25409" width="1.10656" height="1.10656" fill="white" />
+<ns0:rect x="10.5738" y="10.5328" width="1.10656" height="1.10656" fill="white" />
+<ns0:rect x="10.5738" y="8.36066" width="1.10656" height="1.10656" fill="white" />
+</ns0:g>
+<ns0:defs>
+<ns0:clipPath id="clip0_11608_74737">
+<ns0:rect width="20" height="20" fill="white" />
+</ns0:clipPath>
+</ns0:defs>
+</ns0:svg>

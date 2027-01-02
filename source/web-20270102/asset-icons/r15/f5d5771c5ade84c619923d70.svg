@@ -1,0 +1,18 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+<ns0:g clip-path="url(#clip0_11627_74370)">
+<ns0:path d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47715 15.5228 0 10 0C4.47715 0 0 4.47715 0 10C0 15.5228 4.47715 20 10 20Z" fill="#060C0B" />
+<ns0:path d="M16.5 6.40002H12.9L9.29993 10V13.6H13.35L16.5 10.45V6.40002Z" fill="url(#paint0_linear_11627_74370)" />
+<ns0:path d="M10.8001 6.40002H7.20007L3.60004 10V13.6H7.65007L10.8001 10.45V6.40002Z" fill="white" />
+<ns0:circle cx="15" cy="15" r="5" fill="#131419" />
+<ns0:path fill-rule="evenodd" clip-rule="evenodd" d="M13.4097 14.3482L15 12.7579L16.5903 14.3482L17.5148 13.4237L15 10.9089L12.4852 13.4237L13.4097 14.3482ZM11.8327 14.0781L10.9093 15.0015L11.8327 15.9249L12.7561 15.0015L11.8327 14.0781ZM15 17.2444L13.4097 15.6541L12.4852 16.5785L15 19.0934L17.5148 16.5785L16.5903 15.6541L15 17.2444ZM18.1675 14.0783L17.2441 15.0017L18.1675 15.9251L19.0909 15.0017L18.1675 14.0783ZM15.0005 14.0638L15.9379 15.0012L15.0005 15.9386L14.0631 15.0012L14.2247 14.8331L14.3087 14.7555L15.0005 14.0638Z" fill="#F0B90B" />
+</ns0:g>
+<ns0:defs>
+<ns0:linearGradient id="paint0_linear_11627_74370" x1="12.9" y1="6.40002" x2="12.9" y2="13.6" gradientUnits="userSpaceOnUse">
+<ns0:stop stop-color="#7BDDA9" />
+<ns0:stop offset="1" stop-color="#69E9EE" />
+</ns0:linearGradient>
+<ns0:clipPath id="clip0_11627_74370">
+<ns0:rect width="20" height="20" fill="white" />
+</ns0:clipPath>
+</ns0:defs>
+</ns0:svg>

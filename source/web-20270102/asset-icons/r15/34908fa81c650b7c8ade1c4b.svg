@@ -1,0 +1,25 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+<ns0:circle cx="10" cy="10" r="10" fill="url(#paint0_linear_14403_287389)" />
+<ns0:circle cx="10" cy="10" r="9" fill="url(#paint1_linear_14403_287389)" />
+<ns0:path d="M11.1815 13.8C9.64669 13.8 8.39192 12.48 8.39192 10.94V6.2C8.39192 6.09 8.30222 6 8.19259 6H6.19933C6.0897 6 6 6.09 6 6.2V10.924C6 13.138 7.80491 15.013 10.0105 15C12.1532 14.987 13.8934 13.278 13.9691 11.144C13.8943 12.624 12.6745 13.8 11.1815 13.8Z" fill="url(#paint2_linear_14403_287389)" />
+<ns0:path d="M13.7734 6H11.7802C11.6705 6 11.5808 6.09 11.5808 6.2V10.955C11.5808 11.817 10.9211 12.558 10.063 12.598C9.14706 12.641 8.3916 11.909 8.3916 11C8.3916 12.546 9.64138 13.8 11.1822 13.8C12.723 13.8 13.894 12.624 13.9688 11.144C13.9708 11.096 13.9728 11.048 13.9728 11V6.2C13.9728 6.09 13.8831 6 13.7734 6Z" fill="url(#paint3_linear_14403_287389)" />
+<ns0:defs>
+<ns0:linearGradient id="paint0_linear_14403_287389" x1="0" y1="10" x2="20" y2="10" gradientUnits="userSpaceOnUse">
+<ns0:stop stop-color="#6C6A74" />
+<ns0:stop offset="0.45673" stop-color="#050506" />
+<ns0:stop offset="1" stop-color="#525159" />
+</ns0:linearGradient>
+<ns0:linearGradient id="paint1_linear_14403_287389" x1="1" y1="10" x2="19" y2="10" gradientUnits="userSpaceOnUse">
+<ns0:stop stop-color="#403E44" />
+<ns0:stop offset="1" stop-color="#020202" />
+</ns0:linearGradient>
+<ns0:linearGradient id="paint2_linear_14403_287389" x1="10.3124" y1="14.878" x2="9.55392" y2="6.23644" gradientUnits="userSpaceOnUse">
+<ns0:stop stop-color="#E9D276" />
+<ns0:stop offset="1" stop-color="#A18B2F" />
+</ns0:linearGradient>
+<ns0:linearGradient id="paint3_linear_14403_287389" x1="11.6636" y1="13.269" x2="10.9362" y2="6.36651" gradientUnits="userSpaceOnUse">
+<ns0:stop stop-color="#9F9FA2" />
+<ns0:stop offset="1" stop-color="#D7D7D7" />
+</ns0:linearGradient>
+</ns0:defs>
+</ns0:svg>

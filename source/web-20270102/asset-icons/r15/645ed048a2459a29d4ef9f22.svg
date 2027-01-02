@@ -1,0 +1,26 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" width="21" height="20" viewBox="0 0 21 20" fill="none">
+<ns0:circle cx="10" cy="10" r="10" fill="black" />
+<ns0:path d="M5.26697 5.12734C5.34652 5.04579 5.45436 5 5.56682 5H15.9418C16.1308 5 16.2254 5.23443 16.0917 5.37148L14.0416 7.47269C13.9621 7.55421 13.8542 7.6 13.7418 7.6H3.36681C3.17783 7.6 3.08321 7.36557 3.21689 7.22855L5.26697 5.12734Z" fill="url(#paint0_linear_1175_37408)" />
+<ns0:path d="M5.26697 12.9273C5.34652 12.8458 5.45436 12.8 5.56682 12.8H15.9418C16.1308 12.8 16.2254 13.0344 16.0917 13.1715L14.0416 15.2727C13.9621 15.3542 13.8542 15.4 13.7418 15.4H3.36681C3.17783 15.4 3.08321 15.1656 3.21689 15.0285L5.26697 12.9273Z" fill="url(#paint1_linear_1175_37408)" />
+<ns0:path d="M13.7418 8.9C13.8542 8.9 13.9621 8.94579 14.0416 9.02731L16.0917 11.1285C16.2254 11.2656 16.1308 11.5 15.9418 11.5H5.56682C5.45436 11.5 5.34652 11.4542 5.26697 11.3727L3.21689 9.27145C3.08321 9.13443 3.17783 8.9 3.36681 8.9H13.7418Z" fill="url(#paint2_linear_1175_37408)" />
+<ns0:path d="M17.0312 10L20.071 15.0231L17.0425 13.7287L17.0312 10Z" fill="#E68F7B" />
+<ns0:path d="M14 15.0231L17.0314 10L17.0427 13.7287L14 15.0231Z" fill="#F8EC7C" />
+<ns0:path d="M17.0314 16.875L14 15.0229L17.0427 13.7285L17.0314 16.875Z" fill="#6EB87D" />
+<ns0:path d="M20.071 15.0229L17.0425 13.7285L17.0312 16.875L20.071 15.0229Z" fill="#946BA7" />
+<ns0:path d="M17.0312 17.5129L20.071 15.7109L17.0312 19.9941V17.5129Z" fill="#697CB9" />
+<ns0:path d="M17.0314 17.5129L14 15.7109L17.0314 19.9941V17.5129Z" fill="#4FADD0" />
+<ns0:defs>
+<ns0:linearGradient id="paint0_linear_1175_37408" x1="11.9431" y1="2.1335" x2="4.47149" y2="16.0851" gradientUnits="userSpaceOnUse">
+<ns0:stop stop-color="#00FFA3" />
+<ns0:stop offset="1" stop-color="#DC1FFF" />
+</ns0:linearGradient>
+<ns0:linearGradient id="paint1_linear_1175_37408" x1="11.9431" y1="2.1335" x2="4.47149" y2="16.0851" gradientUnits="userSpaceOnUse">
+<ns0:stop stop-color="#00FFA3" />
+<ns0:stop offset="1" stop-color="#DC1FFF" />
+</ns0:linearGradient>
+<ns0:linearGradient id="paint2_linear_1175_37408" x1="11.9431" y1="2.1335" x2="4.47149" y2="16.0851" gradientUnits="userSpaceOnUse">
+<ns0:stop stop-color="#00FFA3" />
+<ns0:stop offset="1" stop-color="#DC1FFF" />
+</ns0:linearGradient>
+</ns0:defs>
+</ns0:svg>

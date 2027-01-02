@@ -1,0 +1,53 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+<ns0:circle cx="10" cy="10" r="10" fill="black" />
+<ns0:path d="M11.9392 12.3046C8.34839 13.382 5.37797 14.9533 3.51861 16.7945L3.43652 16.8762C3.93095 17.3436 4.47311 17.7616 5.05916 18.117L5.18517 17.963C5.69297 17.3436 6.23704 16.7451 6.80399 16.1808C8.32548 14.6664 10.0665 13.3554 11.9411 12.3027L11.9392 12.3046Z" fill="url(#paint0_radial_1173_37407)" />
+<ns0:path d="M11.9392 12.3046C8.34839 13.382 5.37797 14.9533 3.51861 16.7945L3.43652 16.8762C3.93095 17.3436 4.47311 17.7616 5.05916 18.117L5.18517 17.963C5.69297 17.3436 6.23704 16.7451 6.80399 16.1808C8.32548 14.6664 10.0665 13.3554 11.9411 12.3027L11.9392 12.3046Z" fill="#F5F5F5" />
+<ns0:path d="M0.5 10.709C0.643174 12.63 1.35714 14.3913 2.47772 15.824L2.52927 15.7727C3.68038 14.6383 5.17896 13.6066 6.98677 12.7079C8.57126 11.9193 10.3905 11.2429 12.3511 10.709H0.5Z" fill="url(#paint1_radial_1173_37407)" />
+<ns0:path d="M0.5 10.709C0.643174 12.63 1.35714 14.3913 2.47772 15.824L2.52927 15.7727C3.68038 14.6383 5.17896 13.6066 6.98677 12.7079C8.57126 11.9193 10.3905 11.2429 12.3511 10.709H0.5Z" fill="#F5F5F5" />
+<ns0:path d="M7.80729 2.81429C11.0201 6.0121 15.0634 8.12687 19.498 8.92871C18.9635 4.18803 14.924 0.5 10.016 0.5C8.71978 0.5 7.48466 0.75841 6.35645 1.22393C6.8146 1.77495 7.30331 2.31077 7.80729 2.81429Z" fill="url(#paint2_radial_1173_37407)" />
+<ns0:path d="M7.80729 2.81429C11.0201 6.0121 15.0634 8.12687 19.498 8.92871C18.9635 4.18803 14.924 0.5 10.016 0.5C8.71978 0.5 7.48466 0.75841 6.35645 1.22393C6.8146 1.77495 7.30331 2.31077 7.80729 2.81429Z" fill="#F5F5F5" />
+<ns0:path d="M3.51861 3.20624C5.37797 5.04933 8.34839 6.61878 11.9392 7.69803C10.0646 6.64349 8.32357 5.33434 6.80208 3.81998C6.23704 3.25754 5.69297 2.65902 5.18326 2.03769L5.05728 1.88379C4.4712 2.2391 3.92904 2.65712 3.43652 3.12454L3.51861 3.20624Z" fill="url(#paint3_radial_1173_37407)" />
+<ns0:path d="M3.51861 3.20624C5.37797 5.04933 8.34839 6.61878 11.9392 7.69803C10.0646 6.64349 8.32357 5.33434 6.80208 3.81998C6.23704 3.25754 5.69297 2.65902 5.18326 2.03769L5.05728 1.88379C4.4712 2.2391 3.92904 2.65712 3.43652 3.12454L3.51861 3.20624Z" fill="#F5F5F5" />
+<ns0:path d="M7.80729 17.1857C7.3014 17.6892 6.81269 18.225 6.35645 18.776C7.48275 19.2415 8.71978 19.5 10.016 19.5C14.924 19.5 18.9635 15.8119 19.4999 11.0693C15.0653 11.8712 11.022 13.9859 7.8092 17.1838L7.80729 17.1857Z" fill="url(#paint4_radial_1173_37407)" />
+<ns0:path d="M7.80729 17.1857C7.3014 17.6892 6.81269 18.225 6.35645 18.776C7.48275 19.2415 8.71978 19.5 10.016 19.5C14.924 19.5 18.9635 15.8119 19.4999 11.0693C15.0653 11.8712 11.022 13.9859 7.8092 17.1838L7.80729 17.1857Z" fill="#F5F5F5" />
+<ns0:path d="M6.98677 7.29288C5.17896 6.39414 3.68038 5.3624 2.52927 4.22806L2.47772 4.17676C1.35714 5.60941 0.643174 7.37078 0.5 9.29175H12.3492C10.3886 8.75783 8.57126 8.08141 6.98486 7.29098L6.98677 7.29288Z" fill="url(#paint5_radial_1173_37407)" />
+<ns0:path d="M6.98677 7.29288C5.17896 6.39414 3.68038 5.3624 2.52927 4.22806L2.47772 4.17676C1.35714 5.60941 0.643174 7.37078 0.5 9.29175H12.3492C10.3886 8.75783 8.57126 8.08141 6.98486 7.29098L6.98677 7.29288Z" fill="#F5F5F5" />
+<ns0:defs>
+<ns0:radialGradient id="paint0_radial_1173_37407" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(10.0006 9.99981) rotate(90) scale(9.50036 9.50013)">
+<ns0:stop stop-color="#1C294B" />
+<ns0:stop offset="0.317213" stop-color="#FF4433" />
+<ns0:stop offset="0.597213" stop-color="#FE9A4C" />
+<ns0:stop offset="1" stop-color="#E0E0E0" />
+</ns0:radialGradient>
+<ns0:radialGradient id="paint1_radial_1173_37407" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(10.0001 10.0003) rotate(90) scale(9.50036 9.50013)">
+<ns0:stop stop-color="#1C294B" />
+<ns0:stop offset="0.317213" stop-color="#FF4433" />
+<ns0:stop offset="0.597213" stop-color="#FE9A4C" />
+<ns0:stop offset="1" stop-color="#E0E0E0" />
+</ns0:radialGradient>
+<ns0:radialGradient id="paint2_radial_1173_37407" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(9.99978 10.0003) rotate(90) scale(9.50036 9.50013)">
+<ns0:stop stop-color="#1C294B" />
+<ns0:stop offset="0.317213" stop-color="#FF4433" />
+<ns0:stop offset="0.597213" stop-color="#FE9A4C" />
+<ns0:stop offset="1" stop-color="#E0E0E0" />
+</ns0:radialGradient>
+<ns0:radialGradient id="paint3_radial_1173_37407" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(10.0006 10.0009) rotate(90) scale(9.50036 9.50013)">
+<ns0:stop stop-color="#1C294B" />
+<ns0:stop offset="0.317213" stop-color="#FF4433" />
+<ns0:stop offset="0.597213" stop-color="#FE9A4C" />
+<ns0:stop offset="1" stop-color="#E0E0E0" />
+</ns0:radialGradient>
+<ns0:radialGradient id="paint4_radial_1173_37407" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(9.99978 9.9996) rotate(90) scale(9.50036 9.50013)">
+<ns0:stop stop-color="#1C294B" />
+<ns0:stop offset="0.317213" stop-color="#FF4433" />
+<ns0:stop offset="0.597213" stop-color="#FE9A4C" />
+<ns0:stop offset="1" stop-color="#E0E0E0" />
+</ns0:radialGradient>
+<ns0:radialGradient id="paint5_radial_1173_37407" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(10.0001 10.0005) rotate(90) scale(9.50036 9.50013)">
+<ns0:stop stop-color="#1C294B" />
+<ns0:stop offset="0.317213" stop-color="#FF4433" />
+<ns0:stop offset="0.597213" stop-color="#FE9A4C" />
+<ns0:stop offset="1" stop-color="#E0E0E0" />
+</ns0:radialGradient>
+</ns0:defs>
+</ns0:svg>

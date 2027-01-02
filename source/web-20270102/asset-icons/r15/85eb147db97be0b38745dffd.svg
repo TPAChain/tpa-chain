@@ -1,0 +1,11 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+<ns0:path d="M19.9027 9.99963L9.95134 0L0 9.99963L9.95134 19.9993L19.9027 9.99963Z" fill="white" />
+<ns0:path d="M11.5973 1.6544L3.70732 9.5827L3.68018 10.2303L5.3261 11.8842L11.4627 5.71774L12.8352 7.09692L7.03496 12.9254L7.00782 13.5741L8.65375 15.2269L14.7904 9.06155L16.1629 10.4407L8.30003 18.3406L9.95139 20L19.9029 10.0002L11.5973 1.6544Z" fill="#542B53" />
+<ns0:path d="M11.6402 1.5625L3.75024 9.49077L5.39617 11.1447L11.5328 4.97824L13.2146 6.66703L7.07789 12.8335L8.72382 14.4874L14.8605 8.32095L16.5465 10.0163L8.34839 18.2542L9.99432 19.9081L19.9458 9.90834L11.6402 1.5625Z" fill="url(#paint0_radial_12528_279882)" />
+<ns0:defs>
+<ns0:radialGradient id="paint0_radial_12528_279882" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(8.26053 13.2183) scale(8.79704 8.83973)">
+<ns0:stop stop-color="#AE508E" />
+<ns0:stop offset="1" stop-color="#8558DD" />
+</ns0:radialGradient>
+</ns0:defs>
+</ns0:svg>

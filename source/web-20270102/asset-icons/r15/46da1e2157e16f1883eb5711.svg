@@ -1,0 +1,11 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+<ns0:mask id="mask0_12276_274327" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="20" height="20">
+<ns0:circle cx="10" cy="10" r="10" fill="white" />
+</ns0:mask>
+<ns0:g mask="url(#mask0_12276_274327)">
+<ns0:path d="M20 0H0V20H20V0Z" fill="#D6002A" />
+<ns0:path d="M4.01709 5.21362H15.983V7.60681H4.01709V5.21362Z" fill="#08090D" />
+<ns0:path d="M4.01709 8.80344H15.983V14.7864H4.01709V8.80344Z" fill="white" />
+<ns0:path d="M13.2665 20H6.73403L10.0002 16.7338L13.2665 20ZM3.26646 10L0.000244141 13.2662V6.73378L3.26646 10ZM20.0002 13.2662L16.734 10L20.0002 6.73378V13.2662ZM10.0002 3.26622L6.73403 0H13.2665L10.0002 3.26622Z" fill="black" fill-opacity="0.5" />
+</ns0:g>
+</ns0:svg>

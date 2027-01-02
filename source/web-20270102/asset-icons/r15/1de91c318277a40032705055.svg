@@ -1,0 +1,4 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+<ns0:circle cx="10" cy="10" r="10" fill="#FCFF52" />
+<ns0:path fill-rule="evenodd" clip-rule="evenodd" d="M15 5H5V15H14.9998V11.5093H13.3402C12.7682 12.7827 11.4806 13.6697 10.007 13.6697C7.97551 13.6697 6.33035 12.0103 6.33035 9.99299C6.33035 7.97571 7.97551 6.33055 10.007 6.33055C11.5091 6.33055 12.7968 7.24622 13.369 8.548H15V5Z" fill="black" />
+</ns0:svg>

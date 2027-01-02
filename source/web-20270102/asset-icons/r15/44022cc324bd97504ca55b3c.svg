@@ -1,0 +1,33 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" width="20" height="20" id="Layer_1" version="1.1" viewBox="0 0 20 20">
+  
+  <ns0:defs>
+    <ns0:mask id="mask" x="-17.8" y="0" width="53.2" height="18.8" maskUnits="userSpaceOnUse">
+      <ns0:g id="mask1" data-name="mask">
+        <ns0:g id="mask0_14471_287461">
+          <ns0:circle cx="10" cy="10" r="8.8" fill="#d9d9d9" />
+        </ns0:g>
+      </ns0:g>
+    </ns0:mask>
+    <ns0:linearGradient id="linear-gradient" x1="8.8" y1="982.1" x2="8.8" y2="993.3" gradientTransform="translate(0 -978)" gradientUnits="userSpaceOnUse">
+      <ns0:stop offset="0" stop-color="#fef7c3" />
+      <ns0:stop offset="1" stop-color="#fdda4a" />
+    </ns0:linearGradient>
+  </ns0:defs>
+  <ns0:circle cx="10" cy="10" r="10" fill="#d9d9d9" />
+  <ns0:circle cx="10" cy="10" r="10" fill="#eaac08" />
+  <ns0:circle cx="10" cy="10" r="8.8" fill="#a66207" />
+  <ns0:g mask="url(#mask)">
+    <ns0:g>
+      <ns0:path d="M1.2,6.7c.1,0,.2.2.2.3,0,.2-.2.3-.3.2l-7.7-1.3c.8,1.1,2.1,2,3.4,2.3l8.9,1.7-11.3,6.2c1.4.6,2.9.5,4.2-.3l.2-.2,4.2-2.8h.3v.4l-4.3,2.9c1.2.5,2.5.4,3.6-.4l3.3-2.8h.3v.4l-3.4,2.8c1.2.1,2.7-.2,3.7-1,1.1-1,2.5-2.4,3.7-3,.8-.4,1.6-.6,2.6-.5.7.3,1.5.4,2.2.4s.9.4,1.2.9c.2-.7-.1-1.6-.8-1.8,0-.3-.1-.5-.3-.7h-.2l-4.8-2.6c-2.2-1.2-4.5-2.4-6.7-3.6-1-.5-2.1-.9-3.1-1.2-.7-.2-1.2-.3-1.9-.4L-17.8,0c.9,1.2,2.1,1.9,3.5,2.1L-2.9,4.1c0,0,.2.2.2.3,0,.2-.2.3-.3.2l-9.1-1.6c.7,1,1.7,1.6,2.7,1.8h.2L1.2,6.7Z" fill="#ca8404" fill-rule="evenodd" />
+      <ns0:path d="M30.1,3.1l-9.2,1.6c-.1,0-.3,0-.3-.2s0-.3.2-.3l11.7-2.1c1.2-.3,2.2-1,2.9-2.1l-16.8,3h0c-1.3.2-2.2.6-3.5,1.2l-5.5,2.9,4.5,2.4c2.6-.5,4.9-.9,7.5-1.4,1.2-.3,2.3-1.1,3-2.3l-7.8,1.4c-.1,0-.3,0-.3-.2s0-.3.2-.3l10.2-1.8c1.2-.2,2.3-.9,3.1-1.8h0Z" fill="#ca8404" fill-rule="evenodd" />
+    </ns0:g>
+  </ns0:g>
+  <ns0:path d="M10.9,4.4h-1.1l-2.5,1.9v1.6l2.5-1.6v9.4h1.1V4.4Z" fill="#85490e" />
+  <ns0:path d="M10.6,4.1h-1.1l-2.5,1.9v1.6l2.5-1.6v9.4h1.1V4.1Z" fill="url(#linear-gradient)" />
+  <ns0:path d="M17,10l3,5-3-1.3v-3.7Z" fill="#e68f7b" />
+  <ns0:path d="M14,15l3-5v3.7l-3,1.3Z" fill="#f8ec7c" />
+  <ns0:path d="M17,16.9l-3-1.9,3-1.3v3.1h0Z" fill="#6eb87d" />
+  <ns0:path d="M20,15l-3-1.3v3.2l3-1.9h0Z" fill="#946ba7" />
+  <ns0:path d="M17,17.5l3-1.8-3,4.3v-2.5Z" fill="#697cb9" />
+  <ns0:path d="M17,17.5l-3-1.8,3,4.3v-2.5Z" fill="#4fadd0" />
+</ns0:svg>

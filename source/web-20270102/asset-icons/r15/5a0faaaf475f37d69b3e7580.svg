@@ -1,0 +1,15 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+<ns0:g clip-path="url(#clip0_2003_3338)">
+<ns0:path d="M10.8736 6.97487H15.6269L4.27192 20L8.05715 10.8284H3.83203L8.05715 0H16.1654L10.8736 6.97487Z" fill="url(#paint0_linear_2003_3338)" />
+<ns0:path d="M4.30691 19.9159L8.0564 10.8284H3.83203L8.0564 0H13.5167L8.70545 8.01153H13.0716L4.30691 19.9159Z" fill="#82BE00" />
+</ns0:g>
+<ns0:defs>
+<ns0:linearGradient id="paint0_linear_2003_3338" x1="17.5963" y1="8.01043" x2="2.60875" y2="10.6879" gradientUnits="userSpaceOnUse">
+<ns0:stop stop-color="#82BE00" />
+<ns0:stop offset="1" stop-color="#527826" />
+</ns0:linearGradient>
+<ns0:clipPath id="clip0_2003_3338">
+<ns0:rect width="12.3333" height="20" fill="white" transform="translate(3.83398)" />
+</ns0:clipPath>
+</ns0:defs>
+</ns0:svg>

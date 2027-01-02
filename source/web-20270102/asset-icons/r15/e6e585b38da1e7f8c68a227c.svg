@@ -1,0 +1,27 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+<ns0:mask id="mask0_11156_13532" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="20" height="20">
+<ns0:circle cx="10" cy="10" r="10" fill="#130D27" />
+</ns0:mask>
+<ns0:g mask="url(#mask0_11156_13532)">
+<ns0:circle cx="10" cy="10" r="10" fill="#020202" />
+<ns0:g opacity="0.3" filter="url(#filter0_f_11156_13532)">
+<ns0:rect x="5" y="22.8785" width="21" height="11" transform="rotate(-41.3671 5 22.8785)" fill="#32FFDC" />
+</ns0:g>
+<ns0:g opacity="0.3" filter="url(#filter1_f_11156_13532)">
+<ns0:rect x="-13" y="5.41556" width="29.3783" height="15.3886" transform="rotate(-41.3671 -13 5.41556)" fill="#32FFDC" />
+</ns0:g>
+</ns0:g>
+<ns0:path fill-rule="evenodd" clip-rule="evenodd" d="M4.00005 5.51295C4.00005 4.95352 4.48551 4.5 5.08434 4.5H7.43363C8.03247 4.5 8.51792 4.95351 8.51792 5.51295V6.89938C8.51792 7.45883 9.00337 7.91234 9.6022 7.91234H11.1463C11.4303 7.91234 11.703 7.80824 11.9057 7.62241L12.6752 6.917C12.883 6.72651 13.0001 6.46596 13.0001 6.19398V5.51295C13.0001 4.95352 13.4856 4.5 14.0844 4.5H14.9157C15.5146 4.5 16 4.95352 16 5.51295V6.23696C16 6.79639 15.5146 7.2499 14.9157 7.2499H14.1864C13.9024 7.2499 13.6297 7.35402 13.427 7.53983L12.5661 8.32897C12.3583 8.51944 12.2413 8.78 12.2413 9.05199V10.963C12.2413 11.2349 12.3583 11.4955 12.5661 11.686L13.4102 12.4597C13.6129 12.6456 13.8856 12.7497 14.1696 12.7497H14.9157C15.5146 12.7497 16 13.2032 16 13.7626V14.4866C16 15.0461 15.5146 15.4996 14.9157 15.4996H14.0844C13.4856 15.4996 13.0001 15.0461 13.0001 14.4866V13.821C13.0001 13.549 12.883 13.2884 12.6752 13.098L11.8524 12.3437C11.6497 12.1579 11.377 12.0538 11.093 12.0538H9.60214C9.00331 12.0538 8.51786 12.5073 8.51786 13.0667V14.487C8.51786 15.0465 8.03241 15.5 7.43357 15.5H5.08429C4.48545 15.5 4 15.0465 4 14.487V12.3715C4 11.8121 4.48545 11.3586 5.08429 11.3586H6.63911C7.23796 11.3586 7.72341 10.9051 7.72341 10.3456V9.65439C7.72341 9.09495 7.23796 8.64144 6.63911 8.64144H5.08434C4.4855 8.64144 4.00005 8.18793 4.00005 7.62848V5.51295Z" fill="#32FFDC" />
+<ns0:defs>
+<ns0:filter id="filter0_f_11156_13532" x="-5.03125" y="-1.03123" width="43.0925" height="42.1964" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<ns0:feFlood flood-opacity="0" result="BackgroundImageFix" />
+<ns0:feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+<ns0:feGaussianBlur stdDeviation="5.01562" result="effect1_foregroundBlur_11156_13532" />
+</ns0:filter>
+<ns0:filter id="filter1_f_11156_13532" x="-23.0312" y="-24.0312" width="52.2807" height="51.0271" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<ns0:feFlood flood-opacity="0" result="BackgroundImageFix" />
+<ns0:feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+<ns0:feGaussianBlur stdDeviation="5.01562" result="effect1_foregroundBlur_11156_13532" />
+</ns0:filter>
+</ns0:defs>
+</ns0:svg>
