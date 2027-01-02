@@ -1,0 +1,13 @@
+[Unit]
+Description=Refresh owner-only ChangeNOW reconciliation every 15 minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=15min
+OnCalendar=*:0/15
+Persistent=true
+Unit=tpa-partner-revenue.service
+
+[Install]
+WantedBy=timers.target
+

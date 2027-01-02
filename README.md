@@ -27,10 +27,14 @@ TPA Chain is a native-asset blockchain development project built from the Cosmos
 
 TPA Chain's official project repository is maintained under the [TPAChain organization](https://github.com/TPAChain). The official project website is https://tpachain.com and the public project contact is support@trading-pro-analytic.com. Use these channels for technical, security and partnership enquiries; unrelated personal repositories are not official TPA Chain resources.
 
+- [X - @Tradingproapp](https://x.com/Tradingproapp)
+- [Telegram - TPA Chain](https://t.me/TPAChain)
+- [GitHub - TPAChain/tpa-chain](https://github.com/TPAChain/tpa-chain)
+
 ## Current applications
 - [Wallet Pro](https://tpachain.com/wallet/) and [self-custody vault](https://tpachain.com/wallet/vault/): 24-word create/restore, encrypted local backup, lock/disconnect, seven live EVM balance networks; native EVM signing tested with simulated broadcast. BTC/SOL external connectors.
 - [Market scanner](https://tpachain.com/market/): live CoinLore data, up to 30 candidates, daily charts, browser-local watchlist and alerts.
-- ChangeNOW: live quotes, supported-pair order creation and tracking; unfunded orders verified, funded completion and commission payout pending.
+- ChangeNOW: live quotes, supported-pair order creation and tracking; unfunded orders verified, funded completion and commission payout pending. Owner-only reconciliation timer installed; private history authorization required. [Reconciliation scope](docs/partner-reconciliation.md).
 - [Current release evidence](evidence/release-status-20270102.json), [application scope](docs/application-status-20270102.md), [source snapshot](source/web-20270102/README.md), [roadmap](https://tpachain.com/launch/).
 
 ## Documentation

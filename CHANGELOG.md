@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027-01-02 - social channels and reconciliation
+- Official X, Telegram and GitHub links published on website, roadmap, developer/support pages and whitepaper.
+- Owner-only ChangeNOW transaction reconciliation timer installed (15 minutes); authenticated history blocked by HTTP 401 on standard key. Private API credential enrollment pending, no financial amounts inferred or payout executed.
+
+
 ## 2027-01-02 - application and documentation synchronization
 - R5B live migration at 82997 and recovery verified 30 Dec; four signatures and unchanged test supply.
 - Wallet Pro R4a released: own encrypted vault, create/restore/backup, lock, seven live EVM balances, external wallet connection and integrated swap address selection. Signing/broadcast fixtures only; no real funds moved.

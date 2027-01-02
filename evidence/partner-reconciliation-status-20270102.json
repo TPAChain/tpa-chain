@@ -1,0 +1,15 @@
+{
+  "date": "2027-01-02",
+  "provider": "ChangeNOW",
+  "existingSwapOrders": "live for validated pairs",
+  "reconciliation": "installed; awaiting private API authorization",
+  "privateHistoryProbeHttpStatus": 401,
+  "scheduledIntervalMinutes": 15,
+  "privateReportOnly": true,
+  "commissionVerified": false,
+  "payoutVerified": false,
+  "realFundsMovedByVerification": false,
+  "fiat": false,
+  "card": false,
+  "nativeMainnet": false
+}

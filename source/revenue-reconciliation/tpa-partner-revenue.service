@@ -1,0 +1,23 @@
+[Unit]
+Description=TPA owner-only ChangeNOW reconciliation
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/etc/tpa-changenow/private.env
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+StateDirectory=tpa-partner-revenue
+StateDirectoryMode=0700
+LoadCredential=private.env:/etc/tpa-changenow/private.env
+ExecStart=/usr/bin/python3 /opt/tpa-partner-revenue/reconcile.py
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateDevices=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+TimeoutStartSec=300
+

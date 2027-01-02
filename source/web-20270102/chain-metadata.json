@@ -102,7 +102,10 @@
     "listingPreReview": "https://github.com/TPAChain/tpa-chain/blob/main/docs/listing-review-pack.md",
     "wallet": "https://tpachain.com/wallet/",
     "market": "https://tpachain.com/market/",
-    "currentEvidence": "https://tpachain.com/release-status-20270102.json"
+    "currentEvidence": "https://tpachain.com/release-status-20270102.json",
+    "x": "https://x.com/Tradingproapp",
+    "telegram": "https://t.me/TPAChain",
+    "github": "https://github.com/TPAChain/tpa-chain"
   },
   "asOf": "2027-01-02",
   "progress": {
@@ -123,6 +126,7 @@
     "validatorHostCount": 2,
     "hostkeyMonitoringSeconds": 60,
     "fourValidatorEvidence": "https://tpachain.com/testnet-four-validator-verification.json",
-    "r5bMigration": "Applied 82997; recovered and verified 2026-12-30"
+    "r5bMigration": "Applied 82997; recovered and verified 2026-12-30",
+    "partnerReconciliation": "Owner-only timer installed; private API history authorization pending; commission and payout unverified"
   }
 }

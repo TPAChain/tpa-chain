@@ -13,3 +13,6 @@
 Native TPA production genesis and mainnet, independent fault domains/operator quorum, external signer enrollment, independent audit and legal review, funded end-to-end swap and commission payout, own-vault BTC/SOL and token transfers, wider wallet connectivity, fiat buy/sell/provider onboarding, TPA Pay real payouts, card issuance, and native TPA listing. The card is a visual preview, not an issued card. No actual transfer of real funds was performed in the internal tests.
 
 [Public evidence](../evidence/release-status-20270102.json) | [Live roadmap](https://tpachain.com/launch/) | [Whitepaper](https://tpachain.com/whitepaper/)
+
+## Partner reconciliation update
+Owner-only timer deployed, 15-minute schedule. Standard API key returned HTTP 401 for the partner history endpoint. Private key enrollment and live reconciliation remain pending. Commission statements and payout evidence are separate; no inferred revenue. [Details](partner-reconciliation.md).
