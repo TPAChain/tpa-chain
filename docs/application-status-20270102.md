@@ -16,3 +16,7 @@ Native TPA production genesis and mainnet, independent fault domains/operator qu
 
 ## Partner reconciliation update
 Owner-only timer deployed, 15-minute schedule. Standard API key returned HTTP 401 for the partner history endpoint. Private key enrollment and live reconciliation remain pending. Commission statements and payout evidence are separate; no inferred revenue. [Details](partner-reconciliation.md).
+
+## Wallet Pro R5 - 2 January 2027
+
+Public deployment verified: live partner catalog 503 tickers / 600 asset-network entries, plus native TPA testnet. Asset browsing is grouped by ticker; exact provider name and network remain visible in the expanded row. Search, network filter and local favorites are available. The swap picker groups supported assets and requires an explicit network choice; order authorization and direct-network allowlist were not expanded. External EVM discovery supports injected providers, explicit supported-mainnet selection, and disconnect. Browser tests on the deployed URL used a mock provider for BSC switching and disconnect, with no signatures or real transactions. WalletConnect QR, wider signing coverage, real-funded exchange and independent audit remain pending.
