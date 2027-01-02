@@ -2,7 +2,7 @@
 
 TPA Chain is a native-asset blockchain development project built from the Cosmos SDK SimApp reference application, with CometBFT consensus. This repository contains the project-specific source patch, pinned upstream source, exact public testnet genesis, developer documentation, integration examples and reproducible verification evidence.
 
-**Current release status: hosted TPA testnet, not native TPA mainnet.** R5B migrated at height 82997 and recovered on 30 December. Wallet Pro R4a, market scanner, and restricted ChangeNOW crypto order workflow are public. No real TPA issuance, exchange listing, fiat payout, funded partner swap completion or commission payout is verified.
+**Current release status: hosted TPA testnet, not native TPA mainnet.** R5B migrated at height 82997 and recovered on 30 December. Wallet Pro, Wallet Watch, market scanner and supported ChangeNOW crypto orders are public. No real TPA issuance, exchange listing, fiat payout, funded partner swap completion or commission payout is verified.
 
 ## Network
 - Chain ID: `tpa-testnet-1`
@@ -21,7 +21,7 @@ TPA Chain is a native-asset blockchain development project built from the Cosmos
 | Live public status | https://tpachain.com/api/testnet/status |
 | Dedicated testnet RPC (read-only HTTPS) | https://tpachain.com/rpc/testnet/status |
 | Wallet | https://tpachain.com/wallet/ |
-| Whitepaper (v0.6, updated 2 Jan 2027) | [HTML](https://tpachain.com/whitepaper/) · [PDF](https://tpachain.com/whitepaper.pdf) · [repository snapshot](docs/whitepaper/README.md) |
+| Whitepaper (v0.7, updated 2 Jan 2027) | [HTML](https://tpachain.com/whitepaper/) · [PDF](https://tpachain.com/whitepaper.pdf) · [repository snapshot](docs/whitepaper/README.md) |
 
 ## Official project channels
 
@@ -32,10 +32,10 @@ TPA Chain's official project repository is maintained under the [TPAChain organi
 - [GitHub - TPAChain/tpa-chain](https://github.com/TPAChain/tpa-chain)
 
 ## Current applications
-- [Wallet Pro](https://tpachain.com/wallet/) and [self-custody vault](https://tpachain.com/wallet/vault/): 24-word create/restore, encrypted local backup, lock/disconnect, seven live EVM balance networks; native EVM signing tested with simulated broadcast. BTC/SOL external connectors.
+- [Wallet Pro](https://tpachain.com/wallet/) and [self-custody vault](https://tpachain.com/wallet/vault/): Wallet Pro has an encrypted local self-custody vault, connected-account discovery on 24 EVM networks plus BTC/SOL, fiat portfolio values, native BTC/SOL and selected EVM signing paths. Token discovery is provider-dependent and broader signing remains pending. No funded transfer was independently verified.
 - [Market scanner](https://tpachain.com/market/): live CoinLore data, up to 30 candidates, daily charts, browser-local watchlist and alerts.
-- ChangeNOW: live quotes, supported-pair order creation and tracking; unfunded orders verified, funded completion and commission payout pending. Owner-only reconciliation timer installed; private history authorization required. [Reconciliation scope](docs/partner-reconciliation.md).
-- [Current release evidence](evidence/release-status-20270102.json), [application scope](docs/application-status-20270102.md), [source snapshot](source/web-20270102/README.md), [roadmap](https://tpachain.com/launch/).
+- ChangeNOW live quotes, validated supported-pair orders, memo/tag and tracking; catalog observed at 503 tickers, 601 asset-network entries and 62 networks. Authenticated owner-only history and 15-minute reconciliation are active; provider-reported finished-order commissions are tracked separately from credited profit and payouts. No funded completion or payout verified. [Reconciliation scope](docs/partner-reconciliation.md).
+- [Current release evidence](evidence/current-web-release-20270102.json), [earlier release evidence](evidence/release-status-20270102.json), [application scope](docs/application-status-20270102.md), [source snapshot](source/web-20270102/README.md), [roadmap](https://tpachain.com/launch/).
 
 ## Documentation
 - [Internal production-readiness checklist and verification matrix](docs/production-readiness-verification.md)

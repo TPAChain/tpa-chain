@@ -1,0 +1,22 @@
+{
+  "date": "2027-01-02",
+  "scope": "public read-only and editorial verification; no funded transaction initiated",
+  "testnet": {
+    "chain_id": "tpa-testnet-1",
+    "observed_height": 137262,
+    "mainnet": false
+  },
+  "partner_catalog": {
+    "tickers": 503,
+    "asset_network_entries": 601,
+    "networks": 62
+  },
+  "services": {
+    "wallet_watch": "active",
+    "changenow": "active",
+    "partner_revenue_timer": "active"
+  },
+  "funded_completion_verified": false,
+  "commission_payout_verified": false,
+  "whitepaper": "v0.7"
+}

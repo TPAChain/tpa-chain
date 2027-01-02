@@ -15,3 +15,11 @@ Selected production HTML, CSS and JavaScript fetched through public HTTPS, plus 
 - R14: consistent Wallet Watch-inspired visual theme for Market Scanner, Wallet Pro and TPA Pay, responsive layout, real featured market quotes, verified local coin icons with ticker fallback, full-width connected holdings and simplified swap selector artwork. Existing transaction, custody, mainnet and card availability unchanged. Desktop and mobile browser navigation and live CoinLore feed verified.
 
 - R15: provider-verified identity-specific logo catalogue, 288/300 CoinLore assets, 601/602 ChangeNOW network entries and 380 Kraken ticker identities from CoinGecko. 1,061 locally cached PNG/JPEG/WebP/sanitized SVG assets with source provenance in asset-icons/r15-sources.json. Unverified identities retain a ticker fallback. Live quote and read-only market/portfolio endpoints verified; no funded order or transaction executed. TPA native chain remains testnet; card/fiat and independent audit status unchanged.
+
+## R16-R18 and documentation reconciliation (2 January 2027)
+
+Wallet Pro has an encrypted local self-custody vault, connected-account discovery on 24 EVM networks plus BTC/SOL, fiat portfolio values, native BTC/SOL and selected EVM signing paths. Token discovery is provider-dependent and broader signing remains pending. No funded transfer was independently verified.
+
+ChangeNOW live quotes, validated supported-pair orders, memo/tag and tracking; catalog observed at 503 tickers, 601 asset-network entries and 62 networks. Authenticated owner-only history and 15-minute reconciliation are active; provider-reported finished-order commissions are tracked separately from credited profit and payouts. No funded completion or payout verified.
+
+Current native TPA mainnet and TPA Pay launch gates are unchanged.
