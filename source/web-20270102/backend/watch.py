@@ -233,6 +233,71 @@ def lookup(network,address,token=''):
   source=urllib.parse.urlsplit(url).hostname;status='latest observed block (not final)'
  return {'network':network,'networkName':name,'address':address,'token':token,'symbol':symbol,'units':str(amount),'decimals':dec,'source':source,'status':status,'observedAt':now(),'readOnly':True,**extra}
 
+
+# Fiat reference rates and contract-address-specific indicative valuation.
+FX_LOCK=threading.Lock()
+FX_CACHE=None
+FX_AT=0
+V_LOCK=threading.Lock()
+V_CACHE={}
+V_TIMES=[]
+GECKO_NETWORKS={'ethereum':'eth','bsc':'bsc','polygon':'polygon_pos','arbitrum':'arbitrum','optimism':'optimism','base':'base','avalanche':'avax','solana':'solana','lna':'linea','uni':'unichain','mon':'monad','seievm':'sei-evm','hyperevm':'hyperevm','okb':'x-layer','etc':'ethereum_classic','flr':'flare','kaia':'kaia','xpl':'plasma','sonic':'sonic','chz':'chiliz-chain','celo':'celo','pulse':'pulsechain','megaeth':'megaeth','hood':'robinhood','zksync':'zksync'}
+def fx_rates():
+ import xml.etree.ElementTree as ET
+ global FX_CACHE,FX_AT
+ with FX_LOCK:
+  if FX_CACHE and time.monotonic()-FX_AT<21600:return FX_CACHE
+  req=urllib.request.Request('https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml',headers={'User-Agent':'TPA-Wallet-Watch/2.1'})
+  with opener.open(req,timeout=5) as r:
+   raw=r.read(65537);need(len(raw)<=65536)
+  root=ET.fromstring(raw)
+  day=next(x for x in root.iter() if 'time' in x.attrib)
+  stamp=day.attrib['time'];need(re.fullmatch(r'\d{4}-\d{2}-\d{2}',stamp))
+  age=(datetime.now(timezone.utc).date()-datetime.fromisoformat(stamp).date()).days;need(0<=age<=10)
+  rates={'EUR':Decimal(1)}
+  for x in day:
+   c=x.get('currency');n=x.get('rate')
+   if c and re.fullmatch('[A-Z]{3}',c):rates[c]=positive_number(n)
+  usd=rates['USD'];rates={k:str(n/usd) for k,n in rates.items()}
+  FX_CACHE={'rates':rates,'date':stamp,'source':'ECB daily reference rates','readOnly':True};FX_AT=time.monotonic();return FX_CACHE
+def valuation_validate(network,token):
+ need(network in ('bitcoin','solana') or network in EVM_NETWORKS)
+ if token:
+  if network=='solana':need(32<=len(token)<=44 and len(b58(token))==32)
+  else:need(network in EVM_NETWORKS and re.fullmatch('0x[0-9a-fA-F]{40}',token));token=token.lower()
+ return token
+def valuation(network,token):
+ token=valuation_validate(network,token)
+ identity={'network':network,'token':token,'currency':'USD','readOnly':True}
+ if not token:
+  symbol='BTC' if network=='bitcoin' else 'SOL' if network=='solana' else EVM_NETWORKS[network][2]
+  # Only known native-asset identity, never arbitrary ERC-20 ticker matching.
+  approved={'BTC','ETH','SOL','BNB','POL','AVAX','ETC','MON','SEI','HYPE','OKB','FLR','KAIA','XPL','CHZ','CELO','PLS'}
+  if symbol not in approved:return {**identity,'available':False}
+  j=market_all();row=next((x for x in j['items'] if x['symbol']==symbol),None)
+  if not row:return {**identity,'available':False}
+  return {**identity,'available':True,'usd':row['last'],'source':j['source'],'observedAt':j['observedAt']}
+ if network not in GECKO_NETWORKS:return {**identity,'available':False}
+ key=(network,token);t=time.monotonic()
+ with V_LOCK:
+  if key in V_CACHE and t-V_CACHE[key][0]<60:return V_CACHE[key][1]
+  V_TIMES[:]=[x for x in V_TIMES if t-x<60]
+  if len(V_TIMES)>=12:return {**identity,'available':False}
+  V_TIMES.append(t)
+ try:
+  j=request('https://api.geckoterminal.com/api/v2/simple/networks/'+GECKO_NETWORKS[network]+'/token_price/'+token)
+  val=j['data']['attributes']['token_prices'].get(token)
+  if val is None:out={**identity,'available':False}
+  else:
+   need(isinstance(val,str) and re.fullmatch(r'[0-9]{1,30}(?:\.[0-9]{1,60})?',val))
+   need(Decimal(val)>0)
+   out={**identity,'available':True,'usd':val,'source':'GeckoTerminal DEX indicative price','observedAt':now()}
+ except Exception:out={**identity,'available':False}
+ with V_LOCK:
+  if len(V_CACHE)>=256:V_CACHE.pop(next(iter(V_CACHE)))
+  V_CACHE[key]=(t,out)
+ return out
+
 class Handler(http.server.BaseHTTPRequestHandler):
  def log_message(self,*a):pass
  def setup(self):super().setup();self.connection.settimeout(8)
@@ -245,7 +310,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
    p=urllib.parse.urlsplit(self.path)
    if p.path!='/api/wallet-watch' or p.fragment:return self.reply(404,{'error':'Not found'})
    q=urllib.parse.parse_qs(p.query,strict_parsing=True,keep_blank_values=True,max_num_fields=4);need(all(len(v)==1 for v in q.values()))
-   if q=={'kind':['market-all']}:kind='market-all'
+   if q=={'kind':['fx']}:kind='fx'
+   elif set(q)=={'kind','network','token'} and q['kind']==['valuation']:
+    kind='valuation';network=q['network'][0];token=valuation_validate(network,q['token'][0])
+   elif q=={'kind':['market-all']}:kind='market-all'
    elif q=={'kind':['networks']}:kind='networks'
    elif set(q)=={'kind','network','address','token'} and q['kind']==['lookup']:
     kind='lookup';network=q['network'][0];address,token=lookup_validate(network,q['address'][0],q['token'][0])
@@ -257,7 +325,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
    else:raise ValueError()
   except (ValueError,KeyError):return self.reply(400,{'error':'Invalid asset, public address or request parameters'})
   try:
-   result=market_all() if kind=='market-all' else networks() if kind=='networks' else lookup(network,address,token) if kind=='lookup' else market() if kind=='market' else sol_blockhash() if kind=='sol-blockhash' else (balance(asset,address) if kind=='balance' else history(asset,address))
+   result=fx_rates() if kind=='fx' else valuation(network,token) if kind=='valuation' else market_all() if kind=='market-all' else networks() if kind=='networks' else lookup(network,address,token) if kind=='lookup' else market() if kind=='market' else sol_blockhash() if kind=='sol-blockhash' else (balance(asset,address) if kind=='balance' else history(asset,address))
   except Exception:return self.reply(503,{'error':'Live data unavailable. No estimated or zero balance substituted.'})
   return self.reply(200,result)
  def do_POST(self):return self.reply(405,{'error':'Read-only service'})
