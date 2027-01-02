@@ -21,7 +21,7 @@ def upstream(route,params=None,body=None):
   raw=resp.read(MAX+1)
   if len(raw)>MAX:raise ValueError('size')
   return json.loads(raw,parse_float=Decimal)
-def token(s):return isinstance(s,str) and re.fullmatch(r'[a-z0-9_-]{1,32}',s)
+def token(s):return isinstance(s,str) and re.fullmatch(r'[a-z0-9._-]{1,32}',s)
 lock=threading.Lock(); cached=None; cached_until=0
 def assets():
  global cached,cached_until
@@ -36,41 +36,59 @@ def assets():
    if not token(t) or not token(n):continue
    if not isinstance(a.get('name'),str):continue
    if not (a.get('buy') is True or a.get('sell') is True):continue
-   out[(t,n)]={'ticker':t,'network':n,'name':a['name'][:100],'buy':a.get('buy') is True,'sell':a.get('sell') is True,'extraIdSupported':a.get('isExtraIdSupported') is True,'legacyTicker':a.get('legacyTicker') if token(a.get('legacyTicker')) else t,'direct':(t,n) in DIRECT}
+   out[(t,n)]={'ticker':t,'network':n,'name':a['name'][:100],'buy':a.get('buy') is True,'sell':a.get('sell') is True,'extraIdSupported':a.get('isExtraIdSupported') is True,'legacyTicker':a.get('legacyTicker') if token(a.get('legacyTicker')) else t,'direct':True}
   if not out:raise ValueError('catalog empty')
   cached=out;cached_until=time.monotonic()+60;return out
 
-DIRECT={('btc','btc'),('eth','eth'),('bnb','bsc'),('sol','sol'),('usdt','eth'),('usdt','bsc'),('usdc','eth'),('usdc','bsc'),('usdt','sol'),('usdc','sol')}
 def address_shape(n,a):
- if not isinstance(a,str) or len(a)>100:return False
+ if not isinstance(a,str) or not re.fullmatch(r'[A-Za-z0-9:._+/-]{8,256}',a):return False
+ if re.fullmatch(r'0x0+',a,re.I):return False
  if n in ('eth','bsc'):return bool(re.fullmatch(r'0x[0-9a-fA-F]{40}',a)) and int(a[2:],16)!=0
  if n=='btc':return bool(re.fullmatch(r'(?:bc1[ac-hj-np-z02-9]{11,87}|[13][1-9A-HJ-NP-Za-km-z]{25,34})',a,re.I))
  if n=='sol':return bool(re.fullmatch(r'[1-9A-HJ-NP-Za-km-z]{32,44}',a)) and a!='11111111111111111111111111111111'
- return False
+ return True  # Exact network address validation is delegated to the provider below.
 def match(n,a,b):
- return isinstance(a,str) and isinstance(b,str) and (a.lower()==b.lower() if n in ('eth','bsc') or (n=='btc' and a.lower().startswith('bc1')) else a==b)
+ if not isinstance(a,str) or not isinstance(b,str):return False
+ if re.fullmatch(r'0x[0-9a-fA-F]{40}',a) and re.fullmatch(r'0x[0-9a-fA-F]{40}',b):return a.lower()==b.lower()
+ if n=='btc' and a.lower().startswith('bc1'):return a.lower()==b.lower()
+ return a==b
+def extra(v):
+ if v is None or v=='':return ''
+ if isinstance(v,int) and not isinstance(v,bool):v=str(v)
+ if not isinstance(v,str) or not re.fullmatch(r'[ -~]{1,128}',v) or v!=v.strip():raise ValueError('memo')
+ return v
+def user_extra(pair,v,cat):
+ v=extra(v)
+ if v and not cat[pair]['extraIdSupported']:raise ValueError('memo not supported')
+ if v and pair[1]=='xrp' and (not re.fullmatch(r'[0-9]{1,10}',v) or int(v)>4294967295):raise ValueError('XRP destination tag')
+ return v
 def checked_address(pair,addr,cat):
  if not address_shape(pair[1],addr):raise ValueError('address')
  j=upstream('/v2/validate/address',{'currency':cat[pair]['legacyTicker'],'network':pair[1],'address':addr})
- if not isinstance(j,dict) or j.get('result') is not True:raise ValueError('address')
+ if not isinstance(j,dict) or j.get('result') is not True:raise ValueError('address cannot be validated by provider')
 def order_token(oid):
  return hmac.new(KEY.encode(),('TPA-status-v2:'+oid).encode(),hashlib.sha256).hexdigest()
 def valid_id(s):return isinstance(s,str) and bool(re.fullmatch(r'[A-Za-z0-9_-]{8,80}',s))
 def create_order(data):
- if not isinstance(data,dict) or set(data)!={'from','fromNetwork','to','toNetwork','amount','address','refundAddress','terms','nonce'} or data['terms'] is not True:raise ValueError('parameters')
+ required={'from','fromNetwork','to','toNetwork','amount','address','refundAddress','terms','nonce'}
+ if not isinstance(data,dict) or not required<=set(data) or set(data)-required-{'extraId','refundExtraId'} or data['terms'] is not True:raise ValueError('parameters')
  a=(data['from'],data['fromNetwork']);b=(data['to'],data['toNetwork'])
- if not all(isinstance(x,str) for x in (*a,*b)) or a not in DIRECT or b not in DIRECT or a==b:raise ValueError('pair')
+ if not all(token(x) for x in (*a,*b)) or a==b:raise ValueError('pair')
  q={k:data[k] for k in ('from','fromNetwork','to','toNetwork','amount')}
  cat=assets()
- if a not in cat or b not in cat or cat[a]['extraIdSupported'] or cat[b]['extraIdSupported']:raise ValueError('unsupported memo')
+ if a not in cat or b not in cat or not cat[a]['sell'] or not cat[b]['buy']:raise ValueError('pair unavailable')
  if not isinstance(data['amount'],str):raise ValueError('amount')
+ e=user_extra(b,data.get('extraId',''),cat);re=user_extra(a,data.get('refundExtraId',''),cat)
  checked_address(b,data['address'],cat);checked_address(a,data['refundAddress'],cat)
  quote(q)
- j=upstream('/v2/exchange',body={'fromCurrency':a[0],'fromNetwork':a[1],'toCurrency':b[0],'toNetwork':b[1],'fromAmount':data['amount'],'address':data['address'],'refundAddress':data['refundAddress'],'flow':'standard','type':'direct'})
+ body={'fromCurrency':a[0],'fromNetwork':a[1],'toCurrency':b[0],'toNetwork':b[1],'fromAmount':data['amount'],'address':data['address'],'refundAddress':data['refundAddress'],'extraId':e,'refundExtraId':re,'flow':'standard','type':'direct'}
+ j=upstream('/v2/exchange',body=body)
  if not isinstance(j,dict) or (j.get('fromCurrency'),j.get('fromNetwork'))!=a or (j.get('toCurrency'),j.get('toNetwork'))!=b or j.get('flow')!='standard' or j.get('type')!='direct':raise RuntimeError('provider mismatch')
  oid=j.get('id');dep=j.get('payinAddress')
- if not valid_id(oid) or not address_shape(a[1],dep) or j.get('payinExtraId') or not match(b[1],j.get('payoutAddress'),data['address']) or not match(a[1],j.get('refundAddress'),data['refundAddress']) or Decimal(decimal(j.get('fromAmount')))!=Decimal(data['amount']):raise RuntimeError('provider mismatch')
- return {'id':oid,'statusToken':order_token(oid),'from':a[0],'fromNetwork':a[1],'to':b[0],'toNetwork':b[1],'amount':decimal(j['fromAmount']),'estimatedAmount':decimal(j['toAmount']),'depositAddress':dep,'payoutAddress':data['address'],'refundAddress':data['refundAddress'],'status':'waiting','source':'ChangeNOW','createdAt':datetime.now(timezone.utc).isoformat()}
+ try: dep_extra=extra(j.get('payinExtraId'));got_extra=extra(j.get('payoutExtraId'));got_refund=extra(j.get('refundExtraId'))
+ except ValueError:raise RuntimeError('provider memo mismatch')
+ if not valid_id(oid) or not address_shape(a[1],dep) or not match(b[1],j.get('payoutAddress'),data['address']) or not match(a[1],j.get('refundAddress'),data['refundAddress']) or got_extra!=e or got_refund!=re or Decimal(decimal(j.get('fromAmount')))!=Decimal(data['amount']):raise RuntimeError('provider mismatch')
+ return {'id':oid,'statusToken':order_token(oid),'from':a[0],'fromNetwork':a[1],'to':b[0],'toNetwork':b[1],'amount':decimal(j['fromAmount']),'estimatedAmount':decimal(j['toAmount']),'depositAddress':dep,'depositExtraId':dep_extra,'payoutAddress':data['address'],'payoutExtraId':e,'refundAddress':data['refundAddress'],'refundExtraId':re,'status':'waiting','source':'ChangeNOW','createdAt':datetime.now(timezone.utc).isoformat()}
 orders_lock=threading.Lock(); orders={}
 def create_once(data):
  if not isinstance(data,dict) or not isinstance(data.get('nonce'),str) or not re.fullmatch(r'[a-f0-9-]{36}',data['nonce']):raise ValueError('nonce')
@@ -95,7 +113,7 @@ def status(q):
  if set(q)!={'id','token'} or not valid_id(q['id']) or not hmac.compare_digest(order_token(q['id']),q['token']):raise ValueError('status')
  j=upstream('/v2/exchange/by-id',{'id':q['id']})
  if not isinstance(j,dict) or j.get('id')!=q['id'] or not isinstance(j.get('status'),str):raise ValueError('status')
- return {'id':q['id'],'status':j['status'][:40],'source':'ChangeNOW','updatedAt':datetime.now(timezone.utc).isoformat(),'from':j.get('fromCurrency'),'fromNetwork':j.get('fromNetwork'),'depositAddress':j.get('payinAddress'),'amount':decimal(j['expectedAmountFrom']),'depositMemo':bool(j.get('payinExtraId'))}
+ return {'id':q['id'],'status':j['status'][:40],'source':'ChangeNOW','updatedAt':datetime.now(timezone.utc).isoformat(),'from':j.get('fromCurrency'),'fromNetwork':j.get('fromNetwork'),'depositAddress':j.get('payinAddress'),'amount':decimal(j['expectedAmountFrom']),'depositMemo':bool(extra(j.get('payinExtraId'))),'depositExtraId':extra(j.get('payinExtraId'))}
 
 def decimal(v):
  if isinstance(v,bool) or not isinstance(v,(str,int,Decimal)):raise ValueError('invalid numerical result')
