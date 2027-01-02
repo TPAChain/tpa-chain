@@ -1,0 +1,53 @@
+{
+  "notes": "Official wallet web icons; UniSat icon converted to PNG, Coinbase wallet app icon extracted from official brand kit. Logos belong to respective owners.",
+  "sources": [
+    {
+      "name": "metamask.png",
+      "url": "https://metamask.com/favicons/default/favicon-96x96.png",
+      "bytes": 1314
+    },
+    {
+      "name": "rabby.png",
+      "url": "https://rabby.io/assets/images/favicon.png",
+      "bytes": 1101
+    },
+    {
+      "name": "trust.png",
+      "url": "https://trustwallet.com/apple-icon.png?ec6af7347b9d5c55",
+      "bytes": 1101
+    },
+    {
+      "name": "okx.png",
+      "url": "https://web3.okx.com/cdn/assets/imgs/441/655A924890DB43CDA7E79F6A9CA93434.png",
+      "bytes": 1069
+    },
+    {
+      "name": "unisat.ico",
+      "url": "https://next-cdn.unisat.space/_/web-v3737/img/favicon.ico",
+      "bytes": 9662
+    },
+    {
+      "name": "phantom.png",
+      "url": "https://phantom.com/_web_platform_assets/favicon-96x96.png",
+      "bytes": 724
+    },
+    {
+      "name": "brave.png",
+      "url": "https://brave.com/static-assets/images/cropped-brave_appicon_release-192x192.png",
+      "bytes": 6846
+    },
+    {
+      "name": "coinbase.zip",
+      "url": "https://github.com/coinbase/coinbase-wallet-sdk/raw/master/assets/coinbase_wallet_logo_kit.zip",
+      "bytes": 83807
+    },
+    {
+      "name": "solflare.png",
+      "url": "https://www.solflare.com/wp-content/themes/solflare-web-2024/static/ui/favicon/favicon-96x96.png"
+    },
+    {
+      "name": "backpack.png",
+      "url": "https://backpack.exchange/favicon/favicon-64x64-eaa343a0.png"
+    }
+  ]
+}

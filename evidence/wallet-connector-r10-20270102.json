@@ -1,0 +1,147 @@
+{
+  "date": "2027-01-02",
+  "deployment": "https://tpachain.com/wallet/",
+  "release": "connector-r10",
+  "liveAssetsVerified": true,
+  "mainnetRpcRead": [
+    {
+      "network": "lna",
+      "id": 59144,
+      "name": "Linea",
+      "estimateVerified": true
+    },
+    {
+      "network": "uni",
+      "id": 130,
+      "name": "Unichain",
+      "estimateVerified": true
+    },
+    {
+      "network": "mon",
+      "id": 143,
+      "name": "Monad",
+      "estimateVerified": true
+    },
+    {
+      "network": "seievm",
+      "id": 1329,
+      "name": "Sei",
+      "estimateVerified": true
+    },
+    {
+      "network": "hyperevm",
+      "id": 999,
+      "name": "HyperEVM",
+      "estimateVerified": true
+    },
+    {
+      "network": "okb",
+      "id": 196,
+      "name": "X Layer",
+      "estimateVerified": true
+    },
+    {
+      "network": "etc",
+      "id": 61,
+      "name": "Ethereum Classic",
+      "estimateVerified": true
+    },
+    {
+      "network": "flr",
+      "id": 14,
+      "name": "Flare",
+      "estimateVerified": true
+    },
+    {
+      "network": "kaia",
+      "id": 8217,
+      "name": "Kaia",
+      "estimateVerified": true
+    },
+    {
+      "network": "xpl",
+      "id": 9745,
+      "name": "Plasma",
+      "estimateVerified": true
+    },
+    {
+      "network": "sonic",
+      "id": 146,
+      "name": "Sonic",
+      "estimateVerified": true
+    },
+    {
+      "network": "chz",
+      "id": 88888,
+      "name": "Chiliz",
+      "estimateVerified": true
+    },
+    {
+      "network": "celo",
+      "id": 42220,
+      "name": "Celo",
+      "estimateVerified": true
+    },
+    {
+      "network": "pulse",
+      "id": 369,
+      "name": "PulseChain",
+      "estimateVerified": true
+    },
+    {
+      "network": "megaeth",
+      "id": 4326,
+      "name": "MegaETH",
+      "estimateVerified": true
+    },
+    {
+      "network": "hood",
+      "id": 4663,
+      "name": "Robinhood Chain",
+      "estimateVerified": true
+    },
+    {
+      "network": "zksync",
+      "id": 324,
+      "name": "zkSync Era",
+      "estimateVerified": false
+    }
+  ],
+  "connectorFixture": {
+    "passed": true,
+    "scope": "automated injected provider fixture; no real extension authorization or transfers",
+    "checks": [
+      "MetaMask dedup",
+      "Phantom dedup",
+      "network filtering",
+      "explicit install link",
+      "Solana connection selection"
+    ]
+  },
+  "standardSignatureFixture": {
+    "walletDetected": true,
+    "wireChecked": true,
+    "signatureVerified": true,
+    "broadcast": false
+  },
+  "evmConnectorFixture": {
+    "passed": true,
+    "network": "Linea",
+    "calls": [
+      "eth_requestAccounts",
+      "eth_chainId",
+      "wallet_switchEthereumChain",
+      "wallet_addEthereumChain",
+      "eth_chainId",
+      "wallet_switchEthereumChain",
+      "eth_chainId",
+      "eth_accounts",
+      "eth_chainId",
+      "eth_getBalance"
+    ],
+    "broadcast": false
+  },
+  "fundedBroadcastVerified": false,
+  "realExtensionApprovalVerified": false,
+  "partnerReconciliation": "awaiting private API authorization"
+}
