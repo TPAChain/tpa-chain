@@ -360,7 +360,11 @@ def p_spl(address,contracts):
  rows=[];fail=0;amounts={};seen=set()
  for program in sorted(TOKEN_PROGRAMS):
   try:
-   j=lookup_rpc('solana','getTokenAccountsByOwner',[address,{'programId':program},{'encoding':'jsonParsed','commitment':'finalized'}]);need(isinstance(j['value'],list))
+   params=[address,{'programId':program},{'encoding':'jsonParsed','commitment':'finalized'}]
+   try:j=lookup_rpc('solana','getTokenAccountsByOwner',params)
+   except Exception:
+    time.sleep(0.6);j=lookup_rpc('solana','getTokenAccountsByOwner',params)
+   need(isinstance(j['value'],list))
    for a in j['value']:
     try:
      k=a['pubkey'];need(k not in seen);seen.add(k)
